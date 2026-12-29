@@ -7,22 +7,105 @@ permissions:
   contents: read
 
 jobs:
-  preflight:
-    name: Validate GitHub Actions runner
+  python-asset-pipeline:
+    name: Install and verify Python asset pipeline
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-      - name: Confirm runner and workflow parsing
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-tools.txt
+
+      - name: Install pinned Python libraries
         shell: bash
         run: |
           set -euo pipefail
-          echo "Runner: $(uname -a)"
-          echo "Ubuntu:"
-          cat /etc/os-release
-          echo "Disk:"
-          df -h /
-          echo "Memory:"
-          free -h
-          echo "Workflow YAML reached execution successfully."
+          python -m pip install --upgrade pip wheel
+          python -m pip install -r requirements-tools.txt
+
+      - name: Verify imports and core asset operations
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          import tempfile
+          from pathlib import Path
+
+          import imageio
+          import numpy as np
+          import noise
+          import PIL
+          from PIL import Image
+          import pygltflib
+          import scipy
+          from scipy import ndimage
+          import shapely
+          from shapely.geometry import Polygon
+          import trimesh
+
+          # Geometry generation and GLB round-trip.
+          mesh = trimesh.creation.box(extents=(1.0, 2.0, 3.0))
+          assert mesh.vertices.shape[0] == 8
+          assert mesh.faces.shape[0] == 12
+          with tempfile.TemporaryDirectory() as tmp:
+              glb_path = Path(tmp) / "pipeline-test.glb"
+              mesh.export(glb_path)
+              loaded = trimesh.load(glb_path, force="mesh")
+              assert len(loaded.vertices) == 8
+              assert np.isfinite(loaded.bounds).all()
+
+              # Texture creation and image read-back.
+              image_path = Path(tmp) / "texture-test.png"
+              pixels = np.zeros((32, 32, 3), dtype=np.uint8)
+              pixels[:, :, 0] = 127
+              Image.fromarray(pixels).save(image_path)
+              restored = np.asarray(Image.open(image_path))
+              assert restored.shape == (32, 32, 3)
+
+          # Numerical, image-processing, procedural-noise and geometry checks.
+          filtered = ndimage.gaussian_filter(np.ones((8, 8), dtype=float), sigma=1)
+          assert np.isfinite(filtered).all()
+          assert abs(noise.pnoise2(0.25, 0.5)) < 2
+          polygon = Polygon([(0, 0), (2, 0), (2, 2), (0, 2)])
+          assert polygon.area == 4
+          assert imageio.__version__
+          assert pygltflib.__version__
+
+          print("Python asset pipeline functional checks: PASS")
+          print(json.dumps({
+              "numpy": np.__version__,
+              "Pillow": PIL.__version__,
+              "trimesh": trimesh.__version__,
+              "pygltflib": pygltflib.__version__,
+              "scipy": scipy.__version__,
+              "shapely": shapely.__version__,
+              "imageio": imageio.__version__,
+          }, indent=2))
+          PY
+          python -m pytest --version
+          python -m pip check
+
+      - name: Save Python toolchain report
+        shell: bash
+        run: |
+          {
+            echo "Nightmare of the Stars — Python asset pipeline"
+            echo "Python: $(python --version)"
+            echo
+            python -m pip freeze
+          } | tee python-toolchain-report.txt
+
+      - name: Upload Python toolchain report
+        uses: actions/upload-artifact@v4
+        with:
+          name: nightmare-python-toolchain-report
+          path: python-toolchain-report.txt
+          if-no-files-found: error
+          retention-days: 30
