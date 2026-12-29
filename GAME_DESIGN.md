@@ -182,7 +182,9 @@ The user has established that every character in the story has two modes/states:
 - Therefore, do not treat a character's Core of Agitation at rank A as equal to their ultimate possible power at SS.
 - This two-mode concept applies to every character in the story, not only Leo.
 
-**Still unconfirmed:** what causes the loss of control, whether it can be resisted or ended, duration, physical/psychological consequences, visual/audio effects, rank system beyond the user's A and SS examples, and whether the English label should be rendered differently. Do not invent these as canon until clarified.
+- **User-confirmed emotional trigger:** Core of Agitation occurs when a character reaches the **extreme/maximum level** of any one of these emotional states: **anger, sadness, happiness, or misery (البؤس)**. It is not limited to anger; even extreme happiness can trigger it.
+- The emotional threshold leads to loss of control; the character does not deliberately choose to enter the state.
+- **Still unconfirmed:** whether the state can be resisted or ended once triggered, its duration, physical/psychological consequences, visual/audio effects, the precise distinction (if any) between sadness and misery in the game's emotional system, the rank system beyond the user's A and SS examples, and whether the English label should be rendered differently. Do not invent these as canon until clarified.
 
 ## 5. Setting and Initial Geographic Facts
 
@@ -617,3 +619,11 @@ These items are intentionally left open rather than invented as story facts:
 - Clarified that Core of Agitation is used only as a form/state of losing control.
 - Explicitly distinguished it from a consciously selected or freely activated combat power-up.
 - Left the cause, resistance, duration, ending conditions, and consequences of the loss of control unresolved.
+
+
+### 2026-12-29 — Emotional triggers for Core of Agitation
+
+- Recorded that Core of Agitation occurs when a character reaches the extreme/maximum level of anger, sadness, happiness, or misery (البؤس).
+- Clarified that the trigger is not limited to anger; extreme happiness can also lead to the state.
+- Preserved the defining rule that this is loss of control, not a consciously chosen activation.
+- Left duration, resistance, ending conditions, and consequences unresolved.
