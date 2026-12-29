@@ -24,6 +24,8 @@ The workflow attempts to retrieve glTF-compatible files for these exact Poly Hav
 | Asset ID | Intended use | Scene |
 |---|---|---|
 | `tree_stump_01` | Detailed stump reference/prop | Forest clearing |
+| `tree_small_02` | Broadleaf tree source model; LOD review required | Forest |
+| `pine_sapling_small` | Conifer variant for forest composition | Forest |
 | `dead_tree_trunk_02` | Fallen wood / forest dressing | Forest |
 | `boulder_01` | Large natural rock | Forest / riverbank |
 | `armchair_01` | Interior furniture reference/prop | House |
