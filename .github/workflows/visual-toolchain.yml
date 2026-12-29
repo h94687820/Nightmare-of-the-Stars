@@ -124,8 +124,9 @@ jobs:
         run: |
           set -euo pipefail
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends blender
+          sudo apt-get install -y --no-install-recommends blender python3-numpy
           blender --background --version | head -n 4
+          python3 -c "import numpy; print('System NumPy:', numpy.__version__)"
 
       - name: Verify Blender modeling, UV, material and GLB export
         shell: bash
@@ -136,6 +137,16 @@ jobs:
           import bpy
           import json
           import os
+          import sys
+
+          # Ubuntu's Blender package uses its bundled Python; expose the matching
+          # distro site-packages directory where python3-numpy is installed.
+          distro_site = "/usr/lib/python3/dist-packages"
+          if distro_site not in sys.path:
+              sys.path.append(distro_site)
+          import numpy as np
+          print("Blender Python:", sys.version)
+          print("NumPy visible inside Blender:", np.__version__)
 
           # Start from a clean scene and create a small production-style test asset.
           bpy.ops.object.select_all(action="SELECT")
