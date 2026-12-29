@@ -109,3 +109,96 @@ jobs:
           path: python-toolchain-report.txt
           if-no-files-found: error
           retention-days: 30
+
+  blender-toolchain:
+    name: Install and verify Blender asset production
+    runs-on: ubuntu-24.04
+    needs: python-asset-pipeline
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Blender and system dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends blender
+          blender --background --version | head -n 4
+
+      - name: Verify Blender modeling, UV, material and GLB export
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "${RUNNER_TEMP}/blender-check"
+          cat > "${RUNNER_TEMP}/blender-check/verify_blender.py" <<'PY'
+          import bpy
+          import json
+          import os
+
+          # Start from a clean scene and create a small production-style test asset.
+          bpy.ops.object.select_all(action="SELECT")
+          bpy.ops.object.delete(use_global=False)
+
+          bpy.ops.mesh.primitive_cube_add(size=2, location=(0, 0, 0))
+          obj = bpy.context.object
+          obj.name = "Toolchain_Verification_Cube"
+          obj.data.name = "Toolchain_Verification_Mesh"
+
+          # Ensure UV coordinates exist.
+          if not obj.data.uv_layers:
+              obj.data.uv_layers.new(name="UVMap")
+          assert len(obj.data.uv_layers) == 1
+
+          # Create and assign a basic PBR material.
+          mat = bpy.data.materials.new(name="Toolchain_Verification_Material")
+          mat.diffuse_color = (0.25, 0.12, 0.06, 1.0)
+          mat.use_nodes = True
+          principled = mat.node_tree.nodes.get("Principled BSDF")
+          assert principled is not None
+          principled.inputs["Base Color"].default_value = (0.25, 0.12, 0.06, 1.0)
+          principled.inputs["Roughness"].default_value = 0.72
+          obj.data.materials.append(mat)
+
+          # Apply a simple bevel modifier to verify modifier evaluation.
+          bevel = obj.modifiers.new(name="Verification_Bevel", type="BEVEL")
+          bevel.width = 0.08
+          bevel.segments = 2
+          bpy.context.view_layer.objects.active = obj
+          bpy.ops.object.modifier_apply(modifier=bevel.name)
+
+          assert len(obj.data.vertices) > 8
+          assert len(obj.data.polygons) > 6
+          assert obj.data.uv_layers.active is not None
+          assert len(obj.data.materials) == 1
+
+          output = os.path.join(os.environ["RUNNER_TEMP"], "blender-check", "verification_asset.glb")
+          bpy.ops.export_scene.gltf(filepath=output, export_format="GLB")
+          assert os.path.isfile(output) and os.path.getsize(output) > 100
+
+          with open(output, "rb") as f:
+              assert f.read(4) == b"glTF"
+
+          print(json.dumps({
+              "blender_version": bpy.app.version_string,
+              "vertices": len(obj.data.vertices),
+              "polygons": len(obj.data.polygons),
+              "uv_layers": len(obj.data.uv_layers),
+              "materials": len(obj.data.materials),
+              "glb_bytes": os.path.getsize(output),
+              "result": "PASS"
+          }, indent=2))
+          PY
+          blender --background --python "${RUNNER_TEMP}/blender-check/verify_blender.py"             | tee blender-verification-report.txt
+          test -s "${RUNNER_TEMP}/blender-check/verification_asset.glb"
+
+      - name: Upload Blender verification asset and report
+        uses: actions/upload-artifact@v4
+        with:
+          name: nightmare-blender-verification
+          path: |
+            ${{ runner.temp }}/blender-check/verification_asset.glb
+            blender-verification-report.txt
+          if-no-files-found: error
+          retention-days: 30
