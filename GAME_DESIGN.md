@@ -138,6 +138,8 @@ The user has further defined Leo's personality and personal interests:
 
 - **Personality:** Indifferent, melancholic, and narcissistic. Preserve the established dark/quiet arrogance; do not turn him into a loud or cheerful show-off.
 - **Fishing:** One of his preferred activities. As a child, he used to go fishing with his grandfather. This gives fishing a personal childhood connection, but the user has not yet specified the grandfather's identity beyond this relationship, his current status, or any further story significance.
+- **Childhood and grandfather:** Leo lived with his grandfather in Visia from childhood. He later chose to isolate himself outside the village to devote himself fully to training. He still visits his grandfather from time to time.
+- **Parents:** Their circumstances and role in Leo's life remain unspecified. Do not infer that they are deceased, absent, estranged, or otherwise characterize their status.
 - **Golf:** He enjoys playing golf.
 - **Target shooting / precision shooting:** He is a professional-level shot and highly skilled at aiming. The user says he inherited/acquired this trait from his mother. Do not invent further details about his mother's identity, history, or current status.
 - **Archery:** A personal hobby; he spends some of his free time practising it. Keep archery distinct from his professional target-shooting skill unless the user later clarifies otherwise.
@@ -562,7 +564,7 @@ These items are intentionally left open rather than invented as story facts:
 - Added that the village community values honest work, earning through effort, horsemanship, and defensive culture.
 - Added that Leo regards this lifestyle as unsuitable for him, dislikes spending his time working, and admires the Team of Abilities, a power within the world's broader forces that also include knights.
 - Clarified his arrogance as melancholic/dark arrogance, not simply cheerful boastfulness.
-- Recorded that his separation from the village is social and ideological as well as geographical; no expulsion or hostility by villagers has been established.
+- Superseded the earlier interpretation that Leo's separation was primarily social or ideological: the user clarified that he chose to live outside Visia to devote himself fully to training. Do not portray him as expelled, rejected, or hostilely separated from the village.
 - Left the Team of Abilities' membership, structure, powers, history, and alignment unconfirmed.
 
 
@@ -662,3 +664,12 @@ These items are intentionally left open rather than invented as story facts:
 
 - Recorded that misery is included among the emotional triggers because Leo needs a transformative stage in his character arc.
 - Clarified that this gives misery a specific narrative role for the protagonist, without yet defining the transformation's form, timing, appearance, or consequences.
+
+
+### 2026-12-29 — Leo's childhood with his grandfather and self-imposed training isolation
+
+- Recorded that Leo lived with his grandfather in Visia from childhood.
+- Clarified that Leo later chose to isolate himself outside the village in order to dedicate himself fully to training.
+- Recorded that he continues to visit his grandfather from time to time.
+- Left his parents' circumstances and role unspecified; no assumptions are to be made about their status or relationship with Leo.
+- Superseded the earlier interpretation that his isolation was primarily social or ideological. His confirmed reason for living outside the village is focused training.
