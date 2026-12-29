@@ -167,6 +167,23 @@ Keep the following details unresolved until the user supplies them:
 
 Do not portray the failure as proof that Leo lacks precision-shooting skill: the user has separately established that he is a professional-level marksman, but has not yet explained how that skill related to this examination.
 
+
+
+### 4.4 Character states: ordinary mode and “Core of Agitation” — user-confirmed concept
+
+The user has established that every character in the story has two modes/states:
+
+1. **Ordinary mode:** the character's regular state.
+2. **“Core of Agitation” (كور التهيج):** a heightened state in which the character uses the maximum of their abilities and available potential at that point.
+
+**Important power-scaling clarification:**
+- “Maximum” is relative to the character's current level/rank, not necessarily the absolute ceiling they could ever reach.
+- For example, a character at rank/level **A** may be using their full available capacity in this state, while that capacity may be surpassed if the character later reaches **SS**.
+- Therefore, do not treat a character's Core of Agitation at rank A as equal to their ultimate possible power at SS.
+- This two-mode concept applies to every character in the story, not only Leo.
+
+**Still unconfirmed:** the exact mechanics, activation conditions, duration, costs, visual/audio effects, drawbacks, rank system beyond the user's A and SS examples, and whether the English label should be rendered differently. Do not invent these as canon until clarified.
+
 ## 5. Setting and Initial Geographic Facts
 
 ### 5.1 World character
@@ -585,3 +602,11 @@ These items are intentionally left open rather than invented as story facts:
 - Clarified that أصحاب القدرات use physical capabilities and ordinary/conventional tools for attack and defence; they do not possess supernatural or magical powers.
 - Clarified that the Team of Abilities is comparable to a higher-level/elite force, not a fantastical or supernatural force.
 - Corrected the earlier wording that could imply a supernatural faction or power.
+
+
+### 2026-12-29 — Two character modes and rank-relative maximum potential
+
+- Recorded that every story character has an ordinary mode and a “Core of Agitation” mode (كور التهيج).
+- Defined the latter, per the user, as using the character's maximum abilities and potential available at their current level.
+- Clarified with the user's A-to-SS example that a character's maximum at rank A is not necessarily their ultimate maximum if they later reach SS.
+- Left activation, duration, costs, drawbacks, detailed rank structure, and final English terminology unresolved.
