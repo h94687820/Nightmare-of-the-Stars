@@ -150,6 +150,23 @@ Design implications (creative implementation guidance, not additional story cano
 - The childhood fishing memory may inform the emotional texture of fishing scenes, but do not add flashbacks, dialogue, or plot revelations unless the user supplies or approves them.
 
 
+
+
+### 4.3 Failed Team of Abilities entrance examination — user-confirmed
+
+- Leo previously applied to take the entrance examination for the **Team of Abilities**.
+- He took part in the examination but failed during its **first stage**; he did not progress beyond that stage.
+- The first-stage test involved confronting enemies alongside experienced/professional fighters.
+
+Keep the following details unresolved until the user supplies them:
+- The reason Leo failed.
+- The identity and number of the enemies.
+- The identities of the professional fighters and how the candidates were expected to cooperate with them.
+- The examination's location, exact rules, and consequences of failure.
+- Whether the failure affected Leo's attitude, reputation, or later choices.
+
+Do not portray the failure as proof that Leo lacks precision-shooting skill: the user has separately established that he is a professional-level marksman, but has not yet explained how that skill related to this examination.
+
 ## 5. Setting and Initial Geographic Facts
 
 ### 5.1 World character
@@ -552,3 +569,10 @@ These items are intentionally left open rather than invented as story facts:
 - Recorded that he has intermediate cooking ability and can cook for himself.
 - Added that he fished with his grandfather during childhood, preserving this as a personal background fact without inventing the grandfather's further story.
 - Added implementation guidance while keeping optional activities and any family-related narrative implications separate from confirmed canon.
+
+
+### 2026-12-29 — Leo's Team of Abilities entrance examination
+
+- Recorded that Leo applied for and took the Team of Abilities entrance examination.
+- Recorded that he failed in the first stage, which involved facing enemies alongside experienced/professional fighters.
+- Left the cause of failure, opponents, accompanying professionals, rules, and consequences unspecified.
