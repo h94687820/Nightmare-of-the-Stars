@@ -180,6 +180,8 @@ The user has established that every character in the story has two modes/states:
 - “Maximum” is relative to the character's current level/rank, not necessarily the absolute ceiling they could ever reach.
 - For example, a character at rank/level **A** may express their full available capacity in this state, while that capacity may be surpassed if the character later reaches **SS**.
 - Therefore, do not treat a character's Core of Agitation at rank A as equal to their ultimate possible power at SS.
+- **User-confirmed power-level scale, weakest to strongest:** D / C / B / A / S- / S / S+ / SS / SS+ / SSS / SSS+ / SuperTop (12 levels).
+- Use this scale when describing a character's current level and the level-relative ceiling of their Core of Agitation. Do not invent numerical stats, thresholds, or the criteria for moving between levels; those remain undefined.
 - This two-mode concept applies to every character in the story, not only Leo.
 
 - **User-confirmed emotional trigger:** Core of Agitation occurs when a character reaches the **extreme/maximum level** of any one of these emotional states: **anger, sadness, happiness, or misery (البؤس)**. It is not limited to anger; even extreme happiness can trigger it.
@@ -613,6 +615,13 @@ These items are intentionally left open rather than invented as story facts:
 - Defined the latter, per the user, as using the character's maximum abilities and potential available at their current level.
 - Clarified with the user's A-to-SS example that a character's maximum at rank A is not necessarily their ultimate maximum if they later reach SS.
 - Left activation, duration, costs, drawbacks, detailed rank structure, and final English terminology unresolved.
+
+
+### 2026-12-29 — User-confirmed power-level scale
+
+- Added the 12-level power scale in ascending order: D, C, B, A, S-, S, S+, SS, SS+, SSS, SSS+, SuperTop.
+- Connected the scale to the existing rule that Core of Agitation expresses the character's maximum available potential at their current level.
+- Left level criteria, numerical values, and advancement rules undefined.
 
 
 ### 2026-12-29 — Core of Agitation clarified as loss of control
