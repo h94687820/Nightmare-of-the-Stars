@@ -125,6 +125,7 @@ Do not route ordinary tasks to AI Studio unnecessarily. Confirm its actual avail
 
 - **Working name:** Leo (temporary; not confirmed as final).
 - **Age:** 24 years old (user-confirmed; canonical for the current design).
+- **Education:** Graduated from a university in Visia with a **Bachelor's degree in General Mechanical Engineering**. His current occupation and whether he works as an engineer are not yet specified.
 - **Age rationale:** The user chose 24 to preserve a youthful context and leave room for visible development during early adulthood; the user considers this period suitable for faster character progression.
 - **Reference:** User supplied a character-sheet image on 2026-12-29.
 - **Visible preliminary design:** Dark, somewhat messy hair; black sunglasses; dark formal long coat; dark scarf/high collar; dark gloves, trousers, and boots; predominantly black/purple presentation.
@@ -226,6 +227,23 @@ ChatGPT is responsible for inventing and composing:
 - Environmental storytelling, lighting, weather, atmosphere, and points of interest.
 
 The user has explicitly said they will not prescribe the house design, furniture, or similar small details; ChatGPT should invent these in a way it can plan and implement coherently. Do not treat illustrative images or earlier assistant suggestions as approved final designs.
+
+### 5.5 Educational institutions in Visia — user-confirmed
+
+The user established that Visia contains:
+- One primary school.
+- One secondary school.
+- Three universities, with distinct institutional orientations:
+  1. **General university**.
+  2. **Technical university**.
+  3. **Craft university**.
+
+Leo graduated from a university in his home village, Visia, with a **Bachelor's degree in General Mechanical Engineering**. The specific university he attended has not yet been identified; do not assume which of the three institutions awarded the degree until clarified.
+
+Creative/planning implications (not additional canon):
+- These institutions make Visia an educational centre as well as a residential, commercial, and craft settlement.
+- Their campus sizes, faculties, admission requirements, student population, history, and relationship with nearby settlements remain to be designed.
+- Do not infer that Leo currently works as a mechanical engineer from his degree alone.
 
 ### 5.4 Proposed village zoning and economic structure — awaiting CEO approval
 
@@ -741,3 +759,11 @@ These items are intentionally left open rather than invented as story facts:
 
 - Set Leo's canonical current age to **24 years old**, superseding the earlier proposed age of 26.
 - Recorded the user's narrative/design rationale: a youthful context and room for rapid-feeling development during early adulthood.
+
+
+### 2026-12-29 — Visia's education system and Leo's university degree
+
+- Recorded that Visia has a primary school and a secondary school.
+- Recorded three universities in Visia: a general university, a technical university, and a craft university.
+- Recorded that Leo graduated from a university in Visia with a Bachelor's degree in General Mechanical Engineering.
+- Left the exact university Leo attended, the institutions' detailed faculties and structure, and Leo's current occupation unspecified.
