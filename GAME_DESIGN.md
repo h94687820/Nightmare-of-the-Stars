@@ -181,6 +181,7 @@ The user has established that every character in the story has two modes/states:
 - For example, a character at rank/level **A** may express their full available capacity in this state, while that capacity may be surpassed if the character later reaches **SS**.
 - Therefore, do not treat a character's Core of Agitation at rank A as equal to their ultimate possible power at SS.
 - **User-confirmed power-level scale, weakest to strongest:** D / C / B / A / S- / S / S+ / SS / SS+ / SSS / SSS+ / SuperTop (12 levels).
+- **Below the main ranked scale:** the user clarified that C is not among the weakest possible levels. There are much lower power categories, including the examples **F**, **small**, **very small**, **tiny small**, and **no any power**. Treat these as below the ordinary D–SuperTop ranked scale for now; their exact formal ordering, naming convention, and whether all are ranks or descriptive categories have not yet been fully specified.
 - **Leo's current level:** C overall. His shooting/marksmanship specialization is level B.
 - **Natural knight benchmark:** a normal knight is generally around C–B. Leo's overall C therefore places him within the ordinary knight range, while his B-level shooting is a stronger specialist attribute.
 - Keep overall level distinct from skill-specific ratings. Do not infer that Leo is B overall from his B-level shooting, or invent ratings for his other skills.
@@ -633,6 +634,13 @@ These items are intentionally left open rather than invented as story facts:
 - Recorded his shooting/marksmanship specialization as B.
 - Recorded the user's benchmark that a normal knight is generally in the C–B range.
 - Clarified that overall level and specialist skill ratings must remain distinct.
+
+
+### 2026-12-29 — Clarification of very low power categories
+
+- Recorded that C is not one of the weakest possible power levels.
+- Added the user's examples of much lower categories: F, small, very small, tiny small, and no any power.
+- Left their exact ordering and whether they are formal ranks or descriptive labels open for clarification.
 
 
 ### 2026-12-29 — Core of Agitation clarified as loss of control
