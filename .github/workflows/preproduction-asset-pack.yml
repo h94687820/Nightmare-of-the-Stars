@@ -6,6 +6,7 @@ on:
     branches: [game-dev]
     paths:
       - ".github/workflows/preproduction-asset-pack.yml"
+      - "tools/download_preproduction_assets.py"
 
 permissions:
   contents: read
