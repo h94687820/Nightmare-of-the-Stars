@@ -172,7 +172,9 @@ def main():
             parent = files_data
             for key in file_path[:-1]:
                 parent = parent[key]
-            includes = parent.get("include", {}) if isinstance(parent, dict) else {}
+            includes = file_node.get("include", {})
+            if not includes and isinstance(parent, dict):
+                includes = parent.get("include", {})
             for include_name, include_node in includes.items() if isinstance(includes, dict) else []:
                 if isinstance(include_node, dict) and include_node.get("url"):
                     save_node(include_node, str(include_name), preserve_relative=True)
