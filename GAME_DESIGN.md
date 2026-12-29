@@ -162,6 +162,17 @@ ChatGPT is responsible for inventing and composing:
 
 The user has explicitly said they will not prescribe the house design, furniture, or similar small details; ChatGPT should invent these in a way it can plan and implement coherently. Do not treat illustrative images or earlier assistant suggestions as approved final designs.
 
+### 5.6 Relatives and close connections — deliberately unrevealed
+
+The user clarified that Leo's relatives and other close connections have not yet been introduced because they have a very strong role in the story. Their disappearance is one of the story's major interconnected mysteries, described by the user as one of the lines/faces of a Rubik's Cube.
+
+Production and narrative rules:
+- Treat the absence/disappearance of Leo's relatives and close connections as a major story mystery, not incidental background.
+- Do not invent their names, number, relationships, personalities, whereabouts, fate, reasons for disappearance, or chronology.
+- Do not reveal or imply a solution prematurely through dialogue, props, documents, environmental storytelling, or NPC exposition.
+- Preserve narrative space for clues and connections to be revealed gradually when the user supplies more story.
+- The Rubik's Cube comparison signals that this mystery is connected to other parts of the larger plot; the exact connections are not yet known and must remain unresolved in the design document.
+
 ### 5.5 Social values and Leo's separation from the village — user-confirmed background
 
 The user's latest clarification establishes the social and ideological reason Leo lives apart from the village:
@@ -431,6 +442,12 @@ These items are intentionally left open rather than invented as story facts:
 - Final branch/Codespaces setup.
 
 ## 15. Change Log
+### 2026-12-29 — Relatives and close connections as a central mystery
+
+- Recorded that Leo's relatives and close connections have not yet been introduced because they play a very strong role in the story.
+- Recorded their disappearance as one of the interconnected mysteries, likened by the user to one face/line of a Rubik's Cube.
+- Added a strict narrative guardrail against inventing identities, relationships, fate, motives, chronology, or premature clues before the user reveals more.
+
 ### 2026-12-29 — Leo's social background and reason for isolation
 
 - Added that the village community values honest work, earning through effort, horsemanship, and defensive culture.
