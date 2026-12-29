@@ -181,6 +181,9 @@ The user has established that every character in the story has two modes/states:
 - For example, a character at rank/level **A** may express their full available capacity in this state, while that capacity may be surpassed if the character later reaches **SS**.
 - Therefore, do not treat a character's Core of Agitation at rank A as equal to their ultimate possible power at SS.
 - **User-confirmed power-level scale, weakest to strongest:** D / C / B / A / S- / S / S+ / SS / SS+ / SSS / SSS+ / SuperTop (12 levels).
+- **Leo's current level:** C overall. His shooting/marksmanship specialization is level B.
+- **Natural knight benchmark:** a normal knight is generally around C–B. Leo's overall C therefore places him within the ordinary knight range, while his B-level shooting is a stronger specialist attribute.
+- Keep overall level distinct from skill-specific ratings. Do not infer that Leo is B overall from his B-level shooting, or invent ratings for his other skills.
 - Use this scale when describing a character's current level and the level-relative ceiling of their Core of Agitation. Do not invent numerical stats, thresholds, or the criteria for moving between levels; those remain undefined.
 - This two-mode concept applies to every character in the story, not only Leo.
 
@@ -622,6 +625,14 @@ These items are intentionally left open rather than invented as story facts:
 - Added the 12-level power scale in ascending order: D, C, B, A, S-, S, S+, SS, SS+, SSS, SSS+, SuperTop.
 - Connected the scale to the existing rule that Core of Agitation expresses the character's maximum available potential at their current level.
 - Left level criteria, numerical values, and advancement rules undefined.
+
+
+### 2026-12-29 — Leo's current overall and shooting levels
+
+- Recorded Leo's current overall level as C.
+- Recorded his shooting/marksmanship specialization as B.
+- Recorded the user's benchmark that a normal knight is generally in the C–B range.
+- Clarified that overall level and specialist skill ratings must remain distinct.
 
 
 ### 2026-12-29 — Core of Agitation clarified as loss of control
