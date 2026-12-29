@@ -184,7 +184,8 @@ The user has established that every character in the story has two modes/states:
 
 - **User-confirmed emotional trigger:** Core of Agitation occurs when a character reaches the **extreme/maximum level** of any one of these emotional states: **anger, sadness, happiness, or misery (البؤس)**. It is not limited to anger; even extreme happiness can trigger it.
 - The emotional threshold leads to loss of control; the character does not deliberately choose to enter the state.
-- **Still unconfirmed:** whether the state can be resisted or ended once triggered, its duration, physical/psychological consequences, visual/audio effects, the precise distinction (if any) between sadness and misery in the game's emotional system, the rank system beyond the user's A and SS examples, and whether the English label should be rendered differently. Do not invent these as canon until clarified.
+- **Protagonist-specific narrative purpose:** The user included misery among the emotional triggers because Leo needs a **transformative stage** in his character arc. This establishes the narrative importance of misery for Leo's development, but does not yet define what the transformation is, when it occurs, how it appears, or what changes as a result.
+- **Still unconfirmed:** whether the state can be resisted or ended once triggered, its duration, physical/psychological consequences, visual/audio effects, the precise distinction (if any) between sadness and misery in the game's emotional system, the rank system beyond the user's A and SS examples, and the nature and consequences of Leo's transformative stage. Do not invent these as canon until clarified.
 
 ## 5. Setting and Initial Geographic Facts
 
@@ -627,3 +628,9 @@ These items are intentionally left open rather than invented as story facts:
 - Clarified that the trigger is not limited to anger; extreme happiness can also lead to the state.
 - Preserved the defining rule that this is loss of control, not a consciously chosen activation.
 - Left duration, resistance, ending conditions, and consequences unresolved.
+
+
+### 2026-12-29 — Narrative purpose of misery for Leo
+
+- Recorded that misery is included among the emotional triggers because Leo needs a transformative stage in his character arc.
+- Clarified that this gives misery a specific narrative role for the protagonist, without yet defining the transformation's form, timing, appearance, or consequences.
