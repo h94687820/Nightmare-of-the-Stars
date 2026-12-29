@@ -877,3 +877,15 @@ These items are intentionally left open rather than invented as story facts:
 - Clarified that Leo's indifference, joking sarcasm, and apparent boredom in intense moments are not simply a device to make him seem stronger.
 - Recorded that the behavior has story-related causes connected to his family.
 - Kept the causes unrevealed by design; do not invent explanations, infer the family connection, or disclose/foreshadow a solution before the user provides it.
+
+
+### 2026-12-29 — Small initial playable region and player-controlled graphics settings
+
+- Clarified the initial APK / first playable build scope: it should contain only the small area required by the story's current stage, not a complete world or a fully built map.
+- The initial playable space should focus on the currently relevant locations and connections, such as Leo's isolated home, its nearby forest, the short river, the fishing hut, and only the portion of Visia needed by the current playable sequence.
+- Add a temporary world boundary around the playable space so the player cannot walk or fall into the void. The boundary may be implemented as an invisible collision barrier or, where appropriate, integrated into natural-looking terrain and environmental blockers. This is a temporary production solution, not a permanent change to the world's geography.
+- Expand the playable world incrementally as the story reaches new areas. Do not spend production effort building inaccessible future regions for the first APK.
+- **Visual-quality requirement:** reducing the initial map's geographic scope must not mean reducing the quality, detail, craftsmanship, or visual ambition of the areas that are included. Build each released area to the intended high visual standard, then expand the world in controlled stages.
+- The user plans a player-controlled graphics/rendering settings menu inspired by Minecraft's configurable graphics options. The exact settings, presets, and naming are not yet specified or approved.
+- Technical distinction for implementation: Godot's underlying renderer choice (Forward+, Mobile, or Compatibility) is a project/startup-level architecture decision, not a normal graphics-quality option that should be assumed switchable live during gameplay. The in-game settings should primarily expose supported quality/performance controls and rendering features that can safely be adjusted at runtime. Any renderer-backend switching would need separate investigation and must not be promised as an ordinary toggle.
+- Preserve the project's mobile-aware approach: design high-quality content first, then provide adjustable quality/performance levels suitable for different Android devices, with actual device testing before finalizing presets.
