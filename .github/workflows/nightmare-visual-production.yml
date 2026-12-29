@@ -3,6 +3,10 @@ run-name: Manual visual toolchain validation
 
 "on":
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/nightmare-visual-production.yml"
 
 permissions:
   contents: read
