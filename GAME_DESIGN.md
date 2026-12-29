@@ -162,29 +162,16 @@ ChatGPT is responsible for inventing and composing:
 
 The user has explicitly said they will not prescribe the house design, furniture, or similar small details; ChatGPT should invent these in a way it can plan and implement coherently. Do not treat illustrative images or earlier assistant suggestions as approved final designs.
 
-### 5.9 Clarification of the York name — user-confirmed intent
+### 5.9 Village name — Visia
 
-The user clarified that **York Village** was chosen spontaneously as a name for the settlement, with no intention to reference, hint at, or evoke any particular real-world place, country, culture, or historical tradition.
+The user has chosen **Visia** as the new village name, replacing the previous working name **York Village**.
 
-Design implications:
-- Treat “York Village” as an original in-world place name.
-- Do not infer English/British architecture, culture, history, geography, or naming conventions from the word “York”.
-- Build the village's identity from the fictional world's established lore and the community values already supplied by the user.
-- The name is the user's chosen name for the village; retain it as the current project name unless the user changes it.
-
-### 5.8 User-proposed village name — York Village
-
-The user proposed **York Village** and asked for the Creative Director's assessment.
-
-Assessment:
-- The name is clear, memorable, and immediately communicates a settlement with a grounded, familiar identity.
-- “York” gives the place a distinctly English/British historical association. This can work if that cultural influence is intentional, but it may make players assume the setting draws directly from medieval England.
-- “Village” is understandable, though it can feel like a map label or descriptive suffix rather than part of a distinctive in-world proper name. **York** on its own may sound more natural in dialogue, while **York Village** can remain the formal location label in UI or documentation.
-- The name does not inherently communicate the community's horsemanship, labour, or defensive values; those should be conveyed through the settlement's design and culture, not forced into the name.
-
-**Creative Director recommendation:** Keep **York Village** as a strong candidate if the intended world has English-inspired naming. Consider using **York** as the spoken/local name and **York Village** as the full map label.
-
-**Status:** Awaiting the user's decision. Do not replace the current leading proposal or treat York as canon until approved.
+- **Canonical in-world name:** Visia.
+- The user wants a wholly fictional name, with no intended reference to a real-world place, country, culture, or historical tradition.
+- Treat Visia as an original name belonging to the game's fictional world.
+- Do not derive architecture, culture, history, geography, or naming conventions from real-world places based on this name.
+- Develop Visia's identity from the world's own lore and the community values already established by the user: work and earning through effort, horsemanship, and defence.
+- Use **Visia** consistently in dialogue, map labels, objectives, and design documentation unless the user later changes it.
 
 ### 5.7 Village name — creative proposal awaiting CEO approval
 
@@ -493,12 +480,12 @@ These items are intentionally left open rather than invented as story facts:
 - Added the Creative Director's assessment of its English/British historical association and the option of using “York” in dialogue with “York Village” as a map label.
 - Kept it as a candidate awaiting the user's decision; no canonical name change made.
 
-### 2026-12-29 — Clarification: York Village has no real-world reference intent
+### 2026-12-29 — Village renamed to Visia
 
-- Recorded the user's clarification that York Village was chosen spontaneously, not to allude to any real-world place, culture, country, or historical period.
-- Removed the earlier British/English-inspired interpretation as a design assumption.
-- Established that the fictional setting's architecture and culture must be developed from the game's own lore and the village's stated values.
-- Recorded York Village as the user's selected village name.
+- The user replaced the previous village name, York Village, with **Visia**.
+- Recorded the user's intention that the name be wholly fictional and not refer to any real-world place, culture, country, or historical period.
+- Established Visia as the current canonical village name and replaced York Village in current design usage.
+- Retained the rule that the village's architecture and culture must emerge from the game's own lore and established community values.
 
 ## 15. Change Log
 ### 2026-12-29 — Relatives and close connections as a central mystery
@@ -530,3 +517,10 @@ These items are intentionally left open rather than invented as story facts:
 - Established incremental construction as a core rule: build small, testable pieces rather than the entire game at once.
 - Recorded the requirement to update this living document after each new game-related message.
 - Preserved all earlier broad project direction and marked unconfirmed details as open rather than silently replacing them.
+
+
+### 2026-12-29 — Visia confirmed as the fictional village name
+
+- Updated the village's canonical name from York Village to **Visia**, following the user's latest decision.
+- Clarified that Visia is intended as a purely fictional name, without deliberate real-world cultural or geographical associations.
+- Superseded earlier naming proposals and York Village references for all current design and production use.
