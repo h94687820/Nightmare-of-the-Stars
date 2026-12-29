@@ -225,6 +225,54 @@ ChatGPT is responsible for inventing and composing:
 
 The user has explicitly said they will not prescribe the house design, furniture, or similar small details; ChatGPT should invent these in a way it can plan and implement coherently. Do not treat illustrative images or earlier assistant suggestions as approved final designs.
 
+### 5.4 Proposed village zoning and economic structure — awaiting CEO approval
+
+The user has proposed that Visia be divided at a high level into residential homes, commerce, crafts, and independent/free shops. The following is a Creative Director proposal for useful subcategories, not yet fixed canon or a finalized map layout.
+
+**A. Residential district**
+- Family homes of varied sizes and means.
+- Small clusters of homes along quieter lanes, with shared wells/courtyards or communal spaces where appropriate.
+- Keep residential streets distinct from the busiest workshop and market activity while allowing practical access.
+
+**B. Commerce — traders and regular suppliers**
+Commerce primarily concerns buying, selling, storage, and distribution rather than making goods on-site. Possible branches:
+- Food and produce merchants: grain, flour, fruit, vegetables, meat, fish, dairy, and preserved food.
+- General provisions and household supplies: candles, soap, containers, rope, basic tools, and daily necessities.
+- Cloth and clothing merchants: fabric, ready-made garments, footwear, and accessories.
+- Livestock, horse, and stable trade: buying/selling animals, feed, tack, and related supplies.
+- Building and raw-material suppliers: timber, stone, metal stock, and other construction materials.
+- Merchant warehouses and bulk traders: storage and supply for farms, workshops, and other shops.
+
+**C. Crafts — makers, repairers, and skilled trades**
+Craftspeople create, process, or repair goods. Possible branches:
+- Blacksmithing and metalwork: tools, fittings, hinges, nails, and ordinary weapon repair.
+- Carpentry and joinery: furniture, doors, carts, handles, and household woodwork.
+- Tailoring and weaving: garments, alterations, cloth, and stitching.
+- Leatherworking: belts, bags, harnesses, saddles, and leather repairs.
+- Pottery and ceramics: jars, bowls, storage vessels, and tiles.
+- Milling and food processing: grinding grain and preparing basic processed goods.
+- Masonry and construction: stonework, walls, paving, and building repair.
+- Fishing-net and rope making: nets, lines, ropes, and practical river equipment.
+- Stable and animal-care trades: shoeing horses, repairing tack, and routine animal equipment.
+
+**D. Independent / free shops**
+These are individually run outlets with varied or specialized offerings; they need not belong to one shared commercial branch or workshop cluster. Possible examples:
+- A small book, map, or writing-supplies shop.
+- Herbalist or everyday remedies shop (without assuming supernatural medicine).
+- Curiosities and second-hand goods shop.
+- Fishing and outdoor equipment shop.
+- Sporting and leisure goods shop.
+- Small eatery, bakery counter, tea/refreshment stall, or inn.
+- A rotating stall or rented shop whose stock changes with travelling sellers.
+
+**Planning guidance**
+- Do not place every listed business in the first playable slice. These are a pool of options for later village development.
+- Group noisy or smoky workshops near a service lane or the village edge, with suitable separation from homes and food handling.
+- Place everyday food and provisions closer to the residential footpaths and a central gathering/market area.
+- Let the independent shops add variety and memorable local character without duplicating every core merchant or craft.
+- The user has not yet approved the exact number of shops, individual owners, prices, guilds, market days, or final street layout. Do not invent those as established story facts.
+- Keep the village's fictional identity grounded in its own lore; do not copy a specific real-world historical town plan.
+
 ### 5.9 Village name — Visia
 
 The user has chosen **Visia** as the new village name, replacing the previous working name **York Village**.
@@ -673,3 +721,10 @@ These items are intentionally left open rather than invented as story facts:
 - Recorded that he continues to visit his grandfather from time to time.
 - Left his parents' circumstances and role unspecified; no assumptions are to be made about their status or relationship with Leo.
 - Superseded the earlier interpretation that his isolation was primarily social or ideological. His confirmed reason for living outside the village is focused training.
+
+
+### 2026-12-29 — Proposed economic districts and business branches for Visia
+
+- Recorded the user's initial village zoning structure: residential homes, commerce, crafts, and independent/free shops.
+- Added a Creative Director proposal for sub-branches under commerce, crafts, and independent shops, distinguishing merchants/distributors from makers/repairers and individually run specialist outlets.
+- Marked all detailed business categories and layout guidance as proposals awaiting approval; no shop count, owners, guilds, prices, market schedule, or final town layout has been established.
