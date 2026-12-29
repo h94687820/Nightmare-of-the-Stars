@@ -126,7 +126,8 @@ Do not route ordinary tasks to AI Studio unnecessarily. Confirm its actual avail
 - **Working name:** Leo (temporary; not confirmed as final).
 - **Age:** 24 years old (user-confirmed; canonical for the current design).
 - **Education:** Graduated from a university in Visia with a **Bachelor's degree in General Mechanical Engineering**. His current occupation and whether he works as an engineer are not yet specified.
-- **Weapon design and fabrication:** Leo designed his own weapon using an engineering design of his own invention. He enlisted the help of an **unidentified friend**, a graduate of a craft-oriented university/program, to manufacture the required components. The weapon's exact type, design, capabilities, materials, and the friend's identity and specialty remain unspecified.
+- **Weapon design and fabrication:** Leo designed his own weapon using an engineering design of his own invention. He enlisted the help of an **unidentified friend**, a graduate of a craft-oriented university/program, to manufacture the required components.
+- **Weapon concept — magnetized penetrating projectiles:** The weapon fires a fictional projectile type that carries a magnetic charge. According to the user's concept, these projectiles can penetrate even metals and mechanical/industrial machinery. This is a science-fiction technology within the game's setting, not a claim about real-world weapon capability. The exact projectile name, operating principle, limits, energy source, weapon form, and visual/audio presentation remain to be designed; do not invent them as canon.
 - **Age rationale:** The user chose 24 to preserve a youthful context and leave room for visible development during early adulthood; the user considers this period suitable for faster character progression.
 - **Reference:** User supplied a character-sheet image on 2026-12-29.
 - **Visible preliminary design:** Dark, somewhat messy hair; black sunglasses; dark formal long coat; dark scarf/high collar; dark gloves, trousers, and boots; predominantly black/purple presentation.
@@ -789,3 +790,11 @@ These items are intentionally left open rather than invented as story facts:
 - Recorded that Leo created the engineering design for his own weapon.
 - Recorded that he relied on an unidentified friend, who is a craft graduate, to manufacture the necessary parts.
 - Preserved the friend's identity as unknown and left the weapon's type, design details, capabilities, materials, and the friend's specific craft specialty unresolved.
+
+
+### 2026-12-29 — Science-fiction weapon ammunition concept
+
+- Clarified that Leo's self-designed weapon fires a fictional projectile type carrying a magnetic charge.
+- Recorded the defining fictional capability: the magnetically charged projectile can penetrate metals and machinery/mechanical systems.
+- Framed this as a science-fiction technology in the game's world, without asserting real-world feasibility.
+- Left the projectile name, detailed mechanism, limitations, energy source, weapon form, and audiovisual presentation unresolved.
