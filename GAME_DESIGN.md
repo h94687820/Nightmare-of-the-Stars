@@ -714,6 +714,11 @@ These items are intentionally left open rather than invented as story facts:
 - Clarified that this gives misery a specific narrative role for the protagonist, without yet defining the transformation's form, timing, appearance, or consequences.
 
 
+### 2026-12-29 — Preliminary age recommendation for Leo
+
+- Based on the supplied character reference image, ChatGPT's visual-design recommendation is an age range of **24–29**, with **26** as the preferred candidate.
+- This is a proposal only; the user's final decision has not yet been supplied. Do not treat 26 as confirmed canon until approved.
+
 ### 2026-12-29 — Leo's childhood with his grandfather and self-imposed training isolation
 
 - Recorded that Leo lived with his grandfather in Visia from childhood.
