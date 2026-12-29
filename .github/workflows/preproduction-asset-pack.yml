@@ -7,58 +7,79 @@ on:
     paths:
       - ".github/workflows/preproduction-asset-pack.yml"
       - "tools/download_preproduction_assets.py"
+      - "tools/download_house_textures.py"
 
 permissions:
   contents: read
 
 concurrency:
-  group: preproduction-asset-pack-${{ github.ref }}
+  group: preproduction-asset-pack-\${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   download-and-package:
-    name: Download CC0 assets and package current story
+    name: Download and validate pre-production assets
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 45
     steps:
       - name: Check out game-dev
         uses: actions/checkout@v4
         with:
           ref: game-dev
-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
-      - name: Download and validate the pre-production library
+      - name: Download models and story documents
         run: |
           set -euo pipefail
-          python -m py_compile tools/download_preproduction_assets.py
+          python -m py_compile tools/download_preproduction_assets.py tools/download_house_textures.py
           python tools/download_preproduction_assets.py
-          test -s build/NightmareOfTheStars_Preproduction_AssetPack.zip
+      - name: Download curated 2K CC0 manor-house PBR textures
+        run: |
+          set -euo pipefail
+          python tools/download_house_textures.py
+      - name: Validate models, textures, provenance and package
+        run: |
+          set -euo pipefail
           python - <<'PY'
           import json
           from pathlib import Path
-          report = json.loads(Path("build/nightmare-preproduction-pack/asset-download-report.json").read_text())
-          assert len(report["downloaded"]) >= 6, f"Expected at least 6 models, got {len(report['downloaded'])}"
-          assert Path("build/nightmare-preproduction-pack/documentation/GAME_DESIGN.md").stat().st_size > 10000
-          root = Path("build/nightmare-preproduction-pack/assets/polyhaven")
-          gltfs = list(root.rglob("*.gltf"))
+          import zipfile
+          root = Path("build/nightmare-preproduction-pack")
+          models = json.loads((root / "asset-download-report.json").read_text())
+          textures = json.loads((root / "house-texture-report.json").read_text())
+          assert len(models["downloaded"]) >= 6, f"Expected at least 6 models, got {len(models['downloaded'])}"
+          assert len(textures["downloaded"]) >= 6, f"Expected at least 6 house texture roles, got {len(textures['downloaded'])}"
+          assert (root / "documentation/GAME_DESIGN.md").stat().st_size > 10000
+          gltfs = list((root / "assets/polyhaven").rglob("*.gltf"))
           assert gltfs, "No glTF files found"
           for gltf in gltfs:
               data = json.loads(gltf.read_text())
               for ref in data.get("buffers", []):
                   assert (gltf.parent / ref["uri"]).is_file(), f"Missing buffer: {gltf} -> {ref['uri']}"
               for ref in data.get("images", []):
-                  if "uri" in ref:
-                      assert (gltf.parent / ref["uri"]).is_file(), f"Missing image: {gltf} -> {ref['uri']}"
-          print("Downloaded assets:", len(report["downloaded"]))
-          print("Skipped assets:", len(report["skipped"]))
-          print("glTF files and external dependencies validated:", len(gltfs))
-          print("Story document included.")
+                  if "uri" in ref: assert (gltf.parent / ref["uri"]).is_file(), f"Missing image: {gltf} -> {ref['uri']}"
+          texture_files = [p for p in (root / "assets/house_textures").rglob("*") if p.is_file()]
+          assert len(texture_files) >= 12, f"Expected at least 12 texture map files, got {len(texture_files)}"
+          for material in textures["downloaded"]:
+              assert material["license"] == "CC0" and material["files"]
+              for item in material["files"]:
+                  p = root / item["file"]
+                  assert p.is_file() and p.stat().st_size > 0, f"Missing/empty texture: {p}"
+          archive = Path("build/NightmareOfTheStars_Preproduction_AssetPack.zip")
+          assert archive.is_file() and archive.stat().st_size > 0
+          with zipfile.ZipFile(archive) as zf:
+              names = zf.namelist()
+              assert any("house-texture-report.json" in n for n in names)
+              assert any("assets/house_textures/" in n for n in names)
+          print("Models:",len(models["downloaded"]))
+          print("House texture roles:",len(textures["downloaded"]))
+          print("House texture map files:",sum(len(x["files"]) for x in textures["downloaded"]))
+          print("Skipped texture roles:",len(textures["skipped"]))
+          print("glTF dependencies validated:",len(gltfs))
+          print("Final ZIP bytes:",archive.stat().st_size)
           PY
-
       - name: Upload pre-production asset pack
         uses: actions/upload-artifact@v4
         with:
