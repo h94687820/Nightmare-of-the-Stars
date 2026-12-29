@@ -23,7 +23,7 @@ ASSET_IDS = [
     "tree_stump_01",
     "dead_tree_trunk_02",
     "boulder_01",
-    "armchair_01",
+    "ArmChair_01",
     "brass_candleholders",
     "brass_pot_01",
     "book_encyclopedia_set_01",
