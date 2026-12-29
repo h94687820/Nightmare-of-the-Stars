@@ -40,10 +40,21 @@ jobs:
           import json
           from pathlib import Path
           report = json.loads(Path("build/nightmare-preproduction-pack/asset-download-report.json").read_text())
-          assert report["downloaded"], "No assets downloaded"
+          assert len(report["downloaded"]) >= 6, f"Expected at least 6 models, got {len(report['downloaded'])}"
           assert Path("build/nightmare-preproduction-pack/documentation/GAME_DESIGN.md").stat().st_size > 10000
+          root = Path("build/nightmare-preproduction-pack/assets/polyhaven")
+          gltfs = list(root.rglob("*.gltf"))
+          assert gltfs, "No glTF files found"
+          for gltf in gltfs:
+              data = json.loads(gltf.read_text())
+              for ref in data.get("buffers", []):
+                  assert (gltf.parent / ref["uri"]).is_file(), f"Missing buffer: {gltf} -> {ref['uri']}"
+              for ref in data.get("images", []):
+                  if "uri" in ref:
+                      assert (gltf.parent / ref["uri"]).is_file(), f"Missing image: {gltf} -> {ref['uri']}"
           print("Downloaded assets:", len(report["downloaded"]))
           print("Skipped assets:", len(report["skipped"]))
+          print("glTF files and external dependencies validated:", len(gltfs))
           print("Story document included.")
           PY
 
