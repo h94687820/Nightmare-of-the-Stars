@@ -133,7 +133,7 @@ Do not route ordinary tasks to AI Studio unnecessarily. Confirm its actual avail
 - **Internal technology:** The weapon itself contains the distinctive fictional magnetic technology/effect that enables its ordinary-ammunition shots to penetrate metals and machinery/mechanical systems, according to the user's concept. Its magnetic energy is sourced from kinetic energy: exposure to movement charges the weapon by supplying/collecting kinetic energy and converting it into magnetic charge. If the weapon remains stationary for an extended period, its stored energy may gradually leak away (energy leakage), potentially depleting the charge. Movement therefore replenishes or builds its charge, while prolonged stillness can reduce it. The exact conversion mechanism, charging rate, leakage rate, capacity, operating limits, and audiovisual presentation remain unspecified; do not invent them as canon. Do not invent them as canon.
 - **Age rationale:** The user chose 24 to preserve a youthful context and leave room for visible development during early adulthood; the user considers this period suitable for faster character progression.
 - **Reference:** User supplied a character-sheet image on 2026-12-29.
-- **Visible preliminary design:** Dark, somewhat messy hair; black sunglasses; dark formal long coat; dark scarf/high collar; dark gloves, trousers, and boots; predominantly black/purple presentation.
+- **Visible preliminary design:** Dark, somewhat messy hair; black sunglasses; dark long coat; dark scarf/high collar; dark gloves, trousers, and boots; predominantly black/purple presentation. The clothing shown is exactly the uniform worn by **فريق القوات (Forces Team)**, as clarified by the user; it is not merely an arbitrary formal outfit. The exact organization structure, uniform regulations, and Leo's membership/official status within this team are not established by this clarification alone.
 - **Important clarification:** The formal outfit shown in the reference is not clothing Leo wears all the time. In the opening, he wears it after waking and choosing it from his wardrobe. He initially wakes in sleepwear.
 - **Personality notes established by the user:** Narcissistic and notably indifferent; when he notices two suspicious black-clothed observers while fishing, he does not give them much attention.
 - **Weapon:** A handgun is his initial primary weapon in the described opening.
@@ -824,3 +824,11 @@ These items are intentionally left open rather than invented as story facts:
 - Prolonged stillness can cause stored energy to leak away gradually and may eventually deplete the weapon's charge.
 - The weapon's classic external appearance and ordinary ammunition remain unchanged.
 - Left the exact energy-conversion mechanism, what forms of movement are sufficient, charging and leakage rates, capacity, and operational thresholds unspecified.
+
+
+### 2026-12-29 — Leo's clothing identified as the Forces Team uniform
+
+- Clarified that the outfit shown in Leo's reference image is exactly the uniform of **فريق القوات (Forces Team)**.
+- This replaces the earlier interpretation of the clothing as simply a generic formal outfit: its appearance has an in-world institutional identity.
+- Did not equate فريق القوات with فريق القدرات; their relationship has not been established.
+- Did not infer from the uniform alone whether Leo is currently an official member, former member, candidate, or wears it for another reason; that status remains unspecified unless clarified by the user.
