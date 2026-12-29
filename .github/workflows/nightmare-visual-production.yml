@@ -1,0 +1,569 @@
+name: Nightmare Visual Production Toolchain
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python-asset-pipeline:
+    name: Install and verify Python asset pipeline
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-tools.txt
+
+      - name: Install pinned Python libraries
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install --upgrade pip wheel
+          python -m pip install -r requirements-tools.txt
+
+      - name: Verify imports and core asset operations
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          import tempfile
+          from pathlib import Path
+
+          import imageio
+          import numpy as np
+          import noise
+          import PIL
+          from PIL import Image
+          import pygltflib
+          import scipy
+          from scipy import ndimage
+          import shapely
+          from shapely.geometry import Polygon
+          import trimesh
+
+          # Geometry generation and GLB round-trip.
+          mesh = trimesh.creation.box(extents=(1.0, 2.0, 3.0))
+          assert mesh.vertices.shape[0] == 8
+          assert mesh.faces.shape[0] == 12
+          with tempfile.TemporaryDirectory() as tmp:
+              glb_path = Path(tmp) / "pipeline-test.glb"
+              mesh.export(glb_path)
+              loaded = trimesh.load(glb_path, force="mesh")
+              assert len(loaded.vertices) == 8
+              assert np.isfinite(loaded.bounds).all()
+
+              # Texture creation and image read-back.
+              image_path = Path(tmp) / "texture-test.png"
+              pixels = np.zeros((32, 32, 3), dtype=np.uint8)
+              pixels[:, :, 0] = 127
+              Image.fromarray(pixels).save(image_path)
+              restored = np.asarray(Image.open(image_path))
+              assert restored.shape == (32, 32, 3)
+
+          # Numerical, image-processing, procedural-noise and geometry checks.
+          filtered = ndimage.gaussian_filter(np.ones((8, 8), dtype=float), sigma=1)
+          assert np.isfinite(filtered).all()
+          assert abs(noise.pnoise2(0.25, 0.5)) < 2
+          polygon = Polygon([(0, 0), (2, 0), (2, 2), (0, 2)])
+          assert polygon.area == 4
+          assert imageio.__version__
+          assert pygltflib.__version__
+
+          print("Python asset pipeline functional checks: PASS")
+          print(json.dumps({
+              "numpy": np.__version__,
+              "Pillow": PIL.__version__,
+              "trimesh": trimesh.__version__,
+              "pygltflib": pygltflib.__version__,
+              "scipy": scipy.__version__,
+              "shapely": shapely.__version__,
+              "imageio": imageio.__version__,
+          }, indent=2))
+          PY
+          python -m pytest --version
+          python -m pip check
+
+      - name: Save Python toolchain report
+        shell: bash
+        run: |
+          {
+            echo "Nightmare of the Stars — Python asset pipeline"
+            echo "Python: $(python --version)"
+            echo
+            python -m pip freeze
+          } | tee python-toolchain-report.txt
+
+      - name: Upload Python toolchain report
+        uses: actions/upload-artifact@v4
+        with:
+          name: nightmare-python-toolchain-report
+          path: python-toolchain-report.txt
+          if-no-files-found: error
+          retention-days: 30
+
+  blender-toolchain:
+    name: Install and verify Blender asset production
+    runs-on: ubuntu-24.04
+    needs: python-asset-pipeline
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Blender and system dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends blender python3-numpy
+          blender --background --version | head -n 4
+          python3 -c "import numpy; print('System NumPy:', numpy.__version__)"
+
+      - name: Verify Blender modeling, UV, material and GLB export
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "${RUNNER_TEMP}/blender-check"
+          cat > "${RUNNER_TEMP}/blender-check/verify_blender.py" <<'PY'
+          import bpy
+          import json
+          import os
+          import sys
+
+          # Ubuntu's Blender package uses its bundled Python; expose the matching
+          # distro site-packages directory where python3-numpy is installed.
+          distro_site = "/usr/lib/python3/dist-packages"
+          if distro_site not in sys.path:
+              sys.path.append(distro_site)
+          import numpy as np
+          print("Blender Python:", sys.version)
+          print("NumPy visible inside Blender:", np.__version__)
+
+          # Start from a clean scene and create a small production-style test asset.
+          bpy.ops.object.select_all(action="SELECT")
+          bpy.ops.object.delete(use_global=False)
+
+          bpy.ops.mesh.primitive_cube_add(size=2, location=(0, 0, 0))
+          obj = bpy.context.object
+          obj.name = "Toolchain_Verification_Cube"
+          obj.data.name = "Toolchain_Verification_Mesh"
+
+          # Ensure UV coordinates exist.
+          if not obj.data.uv_layers:
+              obj.data.uv_layers.new(name="UVMap")
+          assert len(obj.data.uv_layers) == 1
+
+          # Create and assign a basic PBR material.
+          mat = bpy.data.materials.new(name="Toolchain_Verification_Material")
+          mat.diffuse_color = (0.25, 0.12, 0.06, 1.0)
+          mat.use_nodes = True
+          principled = mat.node_tree.nodes.get("Principled BSDF")
+          assert principled is not None
+          principled.inputs["Base Color"].default_value = (0.25, 0.12, 0.06, 1.0)
+          principled.inputs["Roughness"].default_value = 0.72
+          obj.data.materials.append(mat)
+
+          # Apply a simple bevel modifier to verify modifier evaluation.
+          bevel = obj.modifiers.new(name="Verification_Bevel", type="BEVEL")
+          bevel.width = 0.08
+          bevel.segments = 2
+          bpy.context.view_layer.objects.active = obj
+          bpy.ops.object.modifier_apply(modifier=bevel.name)
+
+          assert len(obj.data.vertices) > 8
+          assert len(obj.data.polygons) > 6
+          assert obj.data.uv_layers.active is not None
+          assert len(obj.data.materials) == 1
+
+          output = os.path.join(os.environ["RUNNER_TEMP"], "blender-check", "verification_asset.glb")
+          bpy.ops.export_scene.gltf(filepath=output, export_format="GLB")
+          assert os.path.isfile(output) and os.path.getsize(output) > 100
+
+          with open(output, "rb") as f:
+              assert f.read(4) == b"glTF"
+
+          print(json.dumps({
+              "blender_version": bpy.app.version_string,
+              "vertices": len(obj.data.vertices),
+              "polygons": len(obj.data.polygons),
+              "uv_layers": len(obj.data.uv_layers),
+              "materials": len(obj.data.materials),
+              "glb_bytes": os.path.getsize(output),
+              "result": "PASS"
+          }, indent=2))
+          PY
+          blender --background --python "${RUNNER_TEMP}/blender-check/verify_blender.py"             | tee blender-verification-report.txt
+          test -s "${RUNNER_TEMP}/blender-check/verification_asset.glb"
+
+      - name: Upload Blender verification asset and report
+        uses: actions/upload-artifact@v4
+        with:
+          name: nightmare-blender-verification
+          path: |
+            ${{ runner.temp }}/blender-check/verification_asset.glb
+            blender-verification-report.txt
+          if-no-files-found: error
+          retention-days: 30
+
+  godot-engine:
+    name: Install and verify Godot Engine 4.8 Standard
+    runs-on: ubuntu-24.04
+    needs: blender-toolchain
+    timeout-minutes: 60
+    env:
+      GODOT_VERSION: "4.8"
+      GODOT_RELEASE_TAG: "4.8-stable"
+      GODOT_EDITOR_SHA256: "df6cc1aa1dab73ae61bfe9607a4cbcd8e9d8312f1c2792bc7234c2c3bb3b8893"
+      GODOT_TEMPLATES_SHA256: "b8469c093e25fab3b78c8e3e12474cd962550116ba363eac7bb83adc9c730c78"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download and verify official Godot 4.8 Standard editor
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "${RUNNER_TEMP}/godot-engine"
+          cd "${RUNNER_TEMP}/godot-engine"
+          curl --fail --location --retry 4 --retry-delay 2 \
+            "https://github.com/godotengine/godot/releases/download/${GODOT_RELEASE_TAG}/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip" \
+            --output godot-editor.zip
+          echo "${GODOT_EDITOR_SHA256}  godot-editor.zip" | sha256sum --check
+          unzip -q godot-editor.zip -d editor
+          GODOT_BIN="$(find editor -maxdepth 2 -type f -name 'Godot_v*linux.x86_64' -print -quit)"
+          test -n "${GODOT_BIN}"
+          chmod +x "${GODOT_BIN}"
+          "${GODOT_BIN}" --headless --version | tee godot-version.txt
+          grep -F "4.8.stable" godot-version.txt
+          echo "${GODOT_BIN}" > godot-binary-path.txt
+
+      - name: Download and verify official Godot 4.8 Standard export templates
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "${RUNNER_TEMP}/godot-engine"
+          curl --fail --location --retry 4 --retry-delay 2 \
+            "https://github.com/godotengine/godot/releases/download/${GODOT_RELEASE_TAG}/Godot_v${GODOT_VERSION}-stable_export_templates.tpz" \
+            --output export_templates.tpz
+          echo "${GODOT_TEMPLATES_SHA256}  export_templates.tpz" | sha256sum --check
+          mkdir -p templates-extracted
+          unzip -q export_templates.tpz -d templates-extracted
+          test -d templates-extracted/templates
+          TEMPLATE_COUNT="$(find templates-extracted/templates -maxdepth 1 -type f | wc -l)"
+          test "${TEMPLATE_COUNT}" -gt 0
+          echo "Verified export template files: ${TEMPLATE_COUNT}"
+
+      - name: Install export templates and verify headless project workflow
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "${RUNNER_TEMP}/godot-engine"
+          GODOT_BIN="$(cat godot-binary-path.txt)"
+          TEMPLATE_HOME="${HOME}/.local/share/godot/export_templates/4.8.stable"
+          mkdir -p "${TEMPLATE_HOME}"
+          cp -a templates-extracted/templates/. "${TEMPLATE_HOME}/"
+          test -s "${TEMPLATE_HOME}/android_debug.apk"
+          test -s "${TEMPLATE_HOME}/android_release.apk"
+          test -s "${TEMPLATE_HOME}/linux_debug.x86_64"
+          test -s "${TEMPLATE_HOME}/linux_release.x86_64"
+
+          PROJECT="${RUNNER_TEMP}/godot-engine/smoke-project"
+          mkdir -p "${PROJECT}"
+          cat > "${PROJECT}/project.godot" <<'PROJECT'
+          config_version=5
+
+          [application]
+          config/name="Nightmare Toolchain Smoke Test"
+          run/main_scene="res://main.tscn"
+
+          [rendering]
+          renderer/rendering_method="gl_compatibility"
+          renderer/rendering_method.mobile="gl_compatibility"
+          PROJECT
+          cat > "${PROJECT}/main.gd" <<'SCRIPT'
+          extends Node3D
+
+          func _ready() -> void:
+              var mesh_instance := MeshInstance3D.new()
+              var mesh := BoxMesh.new()
+              mesh.size = Vector3(1.0, 2.0, 3.0)
+              mesh_instance.mesh = mesh
+              var material := StandardMaterial3D.new()
+              material.albedo_color = Color(0.25, 0.12, 0.06, 1.0)
+              material.roughness = 0.72
+              mesh_instance.material_override = material
+              add_child(mesh_instance)
+              print("GODOT_SMOKE_TEST_PASS: 3D mesh and material instantiated")
+              get_tree().quit()
+          SCRIPT
+          cat > "${PROJECT}/main.tscn" <<'SCENE'
+          [gd_scene load_steps=2 format=3]
+
+          [ext_resource type="Script" path="res://main.gd" id="1"]
+
+          [node name="SmokeTest" type="Node3D"]
+          script = ExtResource("1")
+          SCENE
+
+          "${GODOT_BIN}" --headless --editor --path "${PROJECT}" --quit
+          "${GODOT_BIN}" --headless --path "${PROJECT}" --quit-after 10 2>&1 | tee godot-smoke-test.txt
+          grep -F "GODOT_SMOKE_TEST_PASS" godot-smoke-test.txt
+
+          {
+            echo "Nightmare of the Stars — Godot Engine toolchain"
+            echo "Godot version: $( "${GODOT_BIN}" --headless --version )"
+            echo "Export templates: Standard 4.8.stable"
+            echo "Android debug/release templates: present"
+            echo "Linux debug/release templates: present"
+            echo "Headless 3D scene and material smoke test: PASS"
+            echo "Installed template files: $(find "${TEMPLATE_HOME}" -maxdepth 1 -type f | wc -l)"
+          } | tee godot-toolchain-report.txt
+
+      - name: Upload Godot verification report
+        uses: actions/upload-artifact@v4
+        with:
+          name: nightmare-godot-4.8-toolchain-report
+          path: ${{ runner.temp }}/godot-engine/godot-toolchain-report.txt
+          if-no-files-found: error
+          retention-days: 30
+
+  android-export:
+    name: Install Android toolchain and export a real APK
+    runs-on: ubuntu-24.04
+    needs: godot-engine
+    timeout-minutes: 75
+    env:
+      ANDROID_HOME: ${{ runner.temp }}/android-sdk
+      ANDROID_SDK_ROOT: ${{ runner.temp }}/android-sdk
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up OpenJDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install Google's Android CLI
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ca-certificates curl gnupg
+          sudo install -d -m 0755 /etc/apt/keyrings
+          curl -fsSL https://dl.google.com/linux/linux_signing_key.pub | sudo gpg --dearmor --yes -o /etc/apt/keyrings/google-android-cli.gpg
+          echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/google-android-cli.gpg] http://dl.google.com/android/cli/latest/debian/ stable main" | sudo tee /etc/apt/sources.list.d/google-android-cli.list >/dev/null
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends android-cli
+          command -v android
+          android --help
+          echo "Android CLI package: $(dpkg-query -W -f='${Version}' android-cli)"
+
+      - name: Install Godot 4.8-compatible Android SDK packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "${ANDROID_HOME}"
+          android sdk install platform-tools build-tools/36.1.0 platforms/android-36 cmdline-tools/latest ndk/29.0.14206865 cmake/3.22.1
+
+      - name: Verify Java, SDK, NDK and CMake integration
+        shell: bash
+        run: |
+          set -euo pipefail
+          java -version 2>&1 | tee java-version.txt
+          test "$(java -version 2>&1 | head -n 1 | grep -oE '"[0-9]+' | tr -d '"')" = "17"
+          test -x "${ANDROID_HOME}/platform-tools/adb"
+          "${ANDROID_HOME}/platform-tools/adb" version | tee adb-version.txt
+          test -s "${ANDROID_HOME}/platforms/android-36/android.jar"
+          test -x "${ANDROID_HOME}/build-tools/36.1.0/aapt"
+          "${ANDROID_HOME}/build-tools/36.1.0/aapt" version | tee aapt-version.txt
+          test -x "${ANDROID_HOME}/build-tools/36.1.0/apksigner"
+          "${ANDROID_HOME}/build-tools/36.1.0/apksigner" version | tee apksigner-version.txt
+          test -x "${ANDROID_HOME}/cmake/3.22.1/bin/cmake"
+          "${ANDROID_HOME}/cmake/3.22.1/bin/cmake" --version | tee cmake-version.txt
+          grep -F "Pkg.Revision = 29.0.14206865" "${ANDROID_HOME}/ndk/29.0.14206865/source.properties"
+          test -x "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager"
+          "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" --version | tee sdkmanager-version.txt
+          {
+            echo "Nightmare of the Stars — Android toolchain"
+            echo "Java: $(java -version 2>&1 | head -n 1)"
+            echo "Android CLI package: $(dpkg-query -W -f='${Version}' android-cli)"
+            echo "Android platform: API 36"
+            echo "Build Tools: 36.1.0"
+            echo "Platform Tools: $( "${ANDROID_HOME}/platform-tools/adb" version | head -n 1 )"
+            echo "NDK: 29.0.14206865"
+            echo "CMake: $( "${ANDROID_HOME}/cmake/3.22.1/bin/cmake" --version | head -n 1 )"
+            echo "SDK root: ${ANDROID_HOME}"
+          } | tee android-toolchain-report.txt
+
+      - name: Download and install Godot 4.8 editor and Android export templates
+        shell: bash
+        env:
+          GODOT_EDITOR_SHA256: df6cc1aa1dab73ae61bfe9607a4cbcd8e9d8312f1c2792bc7234c2c3bb3b8893
+          GODOT_TEMPLATES_SHA256: b8469c093e25fab3b78c8e3e12474cd962550116ba363eac7bb83adc9c730c78
+        run: |
+          set -euo pipefail
+          mkdir -p "${RUNNER_TEMP}/godot-engine"
+          cd "${RUNNER_TEMP}/godot-engine"
+          curl --fail --location --retry 4 --retry-delay 2 \
+            "https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip" \
+            --output godot-editor.zip
+          echo "${GODOT_EDITOR_SHA256}  godot-editor.zip" | sha256sum --check
+          unzip -q godot-editor.zip -d editor
+          GODOT_BIN="$(find editor -maxdepth 2 -type f -name 'Godot_v4.8-stable_linux.x86_64' -print -quit)"
+          test -n "${GODOT_BIN}"
+          chmod +x "${GODOT_BIN}"
+          "${GODOT_BIN}" --headless --version | tee godot-version.txt
+          grep -F "4.8.stable" godot-version.txt
+          curl --fail --location --retry 4 --retry-delay 2 \
+            "https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_export_templates.tpz" \
+            --output export_templates.tpz
+          echo "${GODOT_TEMPLATES_SHA256}  export_templates.tpz" | sha256sum --check
+          mkdir -p templates-extracted
+          unzip -q export_templates.tpz -d templates-extracted
+          TEMPLATE_HOME="${HOME}/.local/share/godot/export_templates/4.8.stable"
+          mkdir -p "${TEMPLATE_HOME}"
+          cp -a templates-extracted/templates/. "${TEMPLATE_HOME}/"
+          test -s "${TEMPLATE_HOME}/android_debug.apk"
+          test -s "${TEMPLATE_HOME}/android_release.apk"
+          echo "${GODOT_BIN}" > "${RUNNER_TEMP}/godot-android-bin.txt"
+          echo "Godot 4.8 Standard editor and Android export templates installed."
+
+      - name: Create Godot Android export smoke project
+        shell: bash
+        run: |
+          set -euo pipefail
+          GODOT_BIN="$(cat "${RUNNER_TEMP}/godot-android-bin.txt")"
+          test -x "${GODOT_BIN}"
+          PROJECT="${RUNNER_TEMP}/godot-android-smoke"
+          mkdir -p "${PROJECT}"
+          cat > "${PROJECT}/project.godot" <<'PROJECT'
+          config_version=5
+
+          [application]
+          config/name="Nightmare Android Export Smoke Test"
+          run/main_scene="res://main.tscn"
+
+          [rendering]
+          renderer/rendering_method="gl_compatibility"
+          renderer/rendering_method.mobile="gl_compatibility"
+          PROJECT
+          cat > "${PROJECT}/main.gd" <<'SCRIPT'
+          extends Node3D
+
+          func _ready() -> void:
+              var mesh_instance := MeshInstance3D.new()
+              var mesh := BoxMesh.new()
+              mesh.size = Vector3(1.0, 2.0, 3.0)
+              mesh_instance.mesh = mesh
+              var material := StandardMaterial3D.new()
+              material.albedo_color = Color(0.25, 0.12, 0.06, 1.0)
+              material.roughness = 0.72
+              mesh_instance.material_override = material
+              add_child(mesh_instance)
+              print("ANDROID_EXPORT_SMOKE_SCENE_READY")
+          SCRIPT
+          cat > "${PROJECT}/main.tscn" <<'SCENE'
+          [gd_scene load_steps=2 format=3]
+
+          [ext_resource type="Script" path="res://main.gd" id="1"]
+
+          [node name="SmokeTest" type="Node3D"]
+          script = ExtResource("1")
+          SCENE
+          cat > "${PROJECT}/export_presets.cfg" <<'PRESET'
+          [preset.0]
+          name="Android"
+          platform="Android"
+          runnable=true
+          dedicated_server=false
+          custom_features=""
+          export_filter="all_resources"
+          include_filter=""
+          exclude_filter=""
+          export_path="build/Nightmare-Android-Smoke-debug.apk"
+
+          [preset.0.options]
+          custom_template/debug=""
+          custom_template/release=""
+          gradle_build/use_gradle_build=false
+          gradle_build/export_format=0
+          architectures/armeabi-v7a=false
+          architectures/arm64-v8a=true
+          architectures/x86=false
+          architectures/x86_64=false
+          version/code=1
+          version/name="1.0"
+          package/unique_name="org.nightmareofthestars.toolchain"
+          package/name="Nightmare Android Toolchain Test"
+          package/signed=true
+          PRESET
+          mkdir -p "${HOME}/.config/godot"
+          cat > "${HOME}/.config/godot/editor_settings-4.tres" <<SETTINGS
+          [gd_resource type="EditorSettings" format=3]
+
+          [resource]
+          export/android/android_sdk_path = "${ANDROID_HOME}"
+          export/android/java_sdk_path = "${JAVA_HOME}"
+          SETTINGS
+          "${GODOT_BIN}" --headless --editor --path "${PROJECT}" --quit 2>&1 | tee godot-android-import.txt
+          echo "${GODOT_BIN}" > "${RUNNER_TEMP}/godot-android-smoke-bin.txt"
+          echo "${PROJECT}" > "${RUNNER_TEMP}/godot-android-smoke-project.txt"
+
+      - name: Export and validate Android Debug APK
+        shell: bash
+        env:
+          GODOT_ANDROID_KEYSTORE_DEBUG_PATH: ${{ runner.temp }}/android-debug.keystore
+          GODOT_ANDROID_KEYSTORE_DEBUG_USER: androiddebugkey
+          GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD: android
+        run: |
+          set -euo pipefail
+          keytool -genkeypair -v -keystore "${GODOT_ANDROID_KEYSTORE_DEBUG_PATH}" -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          GODOT_BIN="$(cat "${RUNNER_TEMP}/godot-android-smoke-bin.txt")"
+          PROJECT="$(cat "${RUNNER_TEMP}/godot-android-smoke-project.txt")"
+          mkdir -p "${PROJECT}/build"
+          "${GODOT_BIN}" --headless --path "${PROJECT}" --export-debug "Android" "${PROJECT}/build/Nightmare-Android-Smoke-debug.apk" 2>&1 | tee godot-android-export.txt
+          APK="${PROJECT}/build/Nightmare-Android-Smoke-debug.apk"
+          test -s "${APK}"
+          unzip -t "${APK}" | tail -n 2
+          "${ANDROID_HOME}/build-tools/36.1.0/aapt" dump badging "${APK}" | tee apk-badging.txt
+          grep -F "package: name='org.nightmareofthestars.toolchain'" apk-badging.txt
+          "${ANDROID_HOME}/build-tools/36.1.0/apksigner" verify --verbose --print-certs "${APK}" | tee apk-signature-report.txt
+          {
+            echo "Godot 4.8 Android Debug APK export: PASS"
+            echo "APK size: $(stat -c '%s' "${APK}") bytes"
+            echo "Package: org.nightmareofthestars.toolchain"
+            echo "Architecture: arm64-v8a"
+            echo "Signature verification: PASS"
+          } | tee android-apk-verification-report.txt
+
+      - name: Upload Android toolchain and APK verification artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: nightmare-android-toolchain-and-smoke-apk
+          path: |
+            android-toolchain-report.txt
+            java-version.txt
+            adb-version.txt
+            aapt-version.txt
+            apksigner-version.txt
+            cmake-version.txt
+            sdkmanager-version.txt
+            godot-android-import.txt
+            godot-android-export.txt
+            apk-badging.txt
+            apk-signature-report.txt
+            android-apk-verification-report.txt
+            ${{ runner.temp }}/godot-android-smoke/build/Nightmare-Android-Smoke-debug.apk
+          if-no-files-found: error
+          retention-days: 30
