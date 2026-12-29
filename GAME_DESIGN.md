@@ -162,6 +162,19 @@ ChatGPT is responsible for inventing and composing:
 
 The user has explicitly said they will not prescribe the house design, furniture, or similar small details; ChatGPT should invent these in a way it can plan and implement coherently. Do not treat illustrative images or earlier assistant suggestions as approved final designs.
 
+### 5.5 Social values and Leo's separation from the village — user-confirmed background
+
+The user's latest clarification establishes the social and ideological reason Leo lives apart from the village:
+
+- The village community values the idea of working and earning through effort.
+- The villagers value horsemanship and the defensive tradition/culture associated with it.
+- Leo considers that way of life unsuitable for him.
+- Leo admires the **Team of Abilities** (فريق القدرات), described by the user as a power within the world's broader forces, which also include the knights.
+- Leo dislikes spending his time working.
+- His personality combines narcissism and arrogance with a melancholic/dark quality: **melancholic arrogance** rather than cheerful or loud boastfulness.
+
+This background explains his social distance from the village. It is not merely geographical isolation: it reflects a difference in values, ambitions, and self-image. Do not portray the village as hostile to Leo or claim that it expelled him; the user has not said that. Do not yet invent the structure, members, powers, history, or moral alignment of the Team of Abilities. Those details remain open until the user supplies more lore or delegates their invention.
+
 ### 5.4 Geographic design constraints
 
 - Preserve the user's north-east / south-east relative placement.
@@ -418,6 +431,14 @@ These items are intentionally left open rather than invented as story facts:
 - Final branch/Codespaces setup.
 
 ## 15. Change Log
+### 2026-12-29 — Leo's social background and reason for isolation
+
+- Added that the village community values honest work, earning through effort, horsemanship, and defensive culture.
+- Added that Leo regards this lifestyle as unsuitable for him, dislikes spending his time working, and admires the Team of Abilities, a power within the world's broader forces that also include knights.
+- Clarified his arrogance as melancholic/dark arrogance, not simply cheerful boastfulness.
+- Recorded that his separation from the village is social and ideological as well as geographical; no expulsion or hostility by villagers has been established.
+- Left the Team of Abilities' membership, structure, powers, history, and alignment unconfirmed.
+
 
 ### 2026-12-29 — Opening story, studio responsibilities, and incremental production rules
 
