@@ -132,6 +132,24 @@ Do not route ordinary tasks to AI Studio unnecessarily. Confirm its actual avail
 
 The supplied image is a preliminary appearance reference, not a complete final character specification. The user creates the character model. ChatGPT is responsible for proposing the rig and animation pipeline after receiving a model.
 
+### 4.2 Personality, interests, and learned skills — user-confirmed
+
+The user has further defined Leo's personality and personal interests:
+
+- **Personality:** Indifferent, melancholic, and narcissistic. Preserve the established dark/quiet arrogance; do not turn him into a loud or cheerful show-off.
+- **Fishing:** One of his preferred activities. As a child, he used to go fishing with his grandfather. This gives fishing a personal childhood connection, but the user has not yet specified the grandfather's identity beyond this relationship, his current status, or any further story significance.
+- **Golf:** He enjoys playing golf.
+- **Target shooting / precision shooting:** He is a professional-level shot and highly skilled at aiming. The user says he inherited/acquired this trait from his mother. Do not invent further details about his mother's identity, history, or current status.
+- **Archery:** A personal hobby; he spends some of his free time practising it. Keep archery distinct from his professional target-shooting skill unless the user later clarifies otherwise.
+- **Cooking:** He has an intermediate level of cooking skill and can prepare meals for himself. He is not a professional chef, but he is capable of cooking independently.
+
+Design implications (creative implementation guidance, not additional story canon):
+- Fishing, golf, and archery can inform optional activities or environmental props when they fit the location and pacing.
+- His professional precision-shooting skill should be reflected in aiming feel and accuracy rather than assuming every weapon or combat system is automatically mastered.
+- His cooking ability supports believable self-sufficiency at home and can inform simple cooking interactions later.
+- The childhood fishing memory may inform the emotional texture of fishing scenes, but do not add flashbacks, dialogue, or plot revelations unless the user supplies or approves them.
+
+
 ## 5. Setting and Initial Geographic Facts
 
 ### 5.1 World character
@@ -524,3 +542,13 @@ These items are intentionally left open rather than invented as story facts:
 - Updated the village's canonical name from York Village to **Visia**, following the user's latest decision.
 - Clarified that Visia is intended as a purely fictional name, without deliberate real-world cultural or geographical associations.
 - Superseded earlier naming proposals and York Village references for all current design and production use.
+
+
+### 2026-12-29 — Leo's personality, interests, and skills expanded
+
+- Added the user's clarification that Leo is indifferent, melancholic, and narcissistic.
+- Recorded his interests in fishing and golf, and archery as a personal hobby.
+- Recorded that Leo is a professional-level marksman/precision shooter and that he got this trait from his mother.
+- Recorded that he has intermediate cooking ability and can cook for himself.
+- Added that he fished with his grandfather during childhood, preserving this as a personal background fact without inventing the grandfather's further story.
+- Added implementation guidance while keeping optional activities and any family-related narrative implications separate from confirmed canon.
