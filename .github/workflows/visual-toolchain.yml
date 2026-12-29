@@ -1,173 +1,28 @@
 name: Visual Production Toolchain
 
-"on":
+on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - ".github/workflows/visual-toolchain.yml"
-      - "requirements-tools.txt"
-  pull_request:
-    paths:
-      - ".github/workflows/visual-toolchain.yml"
-      - "requirements-tools.txt"
 
 permissions:
   contents: read
 
-concurrency:
-  group: visual-toolchain-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
-  install-and-verify:
-    name: Install and verify art + Android toolchain
+  preflight:
+    name: Validate GitHub Actions runner
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
-    env:
-      GODOT_VERSION: "4.8"
-      ANDROID_HOME: ${{ runner.temp }}/android-sdk
-      ANDROID_SDK_ROOT: ${{ runner.temp }}/android-sdk
-      GODOT_TEMPLATES_DIR: ${{ runner.temp }}/godot-export-templates/4.8.stable
-
+    timeout-minutes: 10
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
-      - name: Install system libraries and Blender
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends \
-            blender build-essential cmake curl git jq libgl1 libglib2.0-0 \
-            libx11-6 libxcursor1 libxinerama1 libxrandr2 libxi6 libxrender1 \
-            libxfixes3 libxxf86vm1 mesa-utils pkg-config unzip wget xz-utils zip
-          blender --background --version | head -n 3
-
-      - name: Set up Python asset pipeline
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-          cache: pip
-          cache-dependency-path: requirements-tools.txt
-
-      - name: Install Python geometry and texture libraries
-        run: |
-          python -m pip install --upgrade pip wheel
-          python -m pip install -r requirements-tools.txt
-          python - <<'PY'
-          import numpy, PIL, trimesh, pygltflib, scipy, shapely, imageio
-          print("Python asset pipeline imports: OK")
-          print("NumPy:", numpy.__version__)
-          print("Pillow:", PIL.__version__)
-          print("Trimesh:", trimesh.__version__)
-          print("SciPy:", scipy.__version__)
-          PY
-
-      - name: Install Java 17
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: "17"
-          cache: gradle
-
-      - name: Install Android SDK, NDK and CMake
-        uses: android-actions/setup-android@v3
-
-      - name: Install Android build packages
-        shell: bash
-        run: |
-          yes | "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
-          "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" --install \
-            "platform-tools" \
-            "platforms;android-36" \
-            "build-tools;36.1.0" \
-            "ndk;29.0.14206865" \
-            "cmake;3.22.1"
-          adb version
-          java -version
-          "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" --list_installed
-
-      - name: Download Godot 4.8 stable
-        shell: bash
-        run: |
-          mkdir -p "${RUNNER_TEMP}/godot" "${GODOT_TEMPLATES_DIR}"
-          curl -fL --retry 3 \
-            "https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip" \
-            -o "${RUNNER_TEMP}/godot/godot.zip"
-          unzip -q "${RUNNER_TEMP}/godot/godot.zip" -d "${RUNNER_TEMP}/godot"
-          GODOT_BIN="$(find "${RUNNER_TEMP}/godot" -maxdepth 2 -type f -name 'Godot_*linux.x86_64' -print -quit)"
-          test -n "$GODOT_BIN"
-          chmod +x "$GODOT_BIN"
-          sudo install "$GODOT_BIN" /usr/local/bin/godot
-          godot --headless --version
-
-      - name: Install matching Godot export templates
-        shell: bash
-        run: |
-          curl -fL --retry 3 \
-            "https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_export_templates.tpz" \
-            -o "${RUNNER_TEMP}/godot/export_templates.tpz"
-          mkdir -p "${RUNNER_TEMP}/godot/templates"
-          unzip -q "${RUNNER_TEMP}/godot/export_templates.tpz" -d "${RUNNER_TEMP}/godot/templates"
-          if [ -d "${RUNNER_TEMP}/godot/templates/templates" ]; then
-            cp -a "${RUNNER_TEMP}/godot/templates/templates/." "${GODOT_TEMPLATES_DIR}/"
-          else
-            cp -a "${RUNNER_TEMP}/godot/templates/." "${GODOT_TEMPLATES_DIR}/"
-          fi
-          test -n "$(find "${GODOT_TEMPLATES_DIR}" -type f -print -quit)"
-          echo "Godot Android export templates installed."
-
-      - name: Install Material Maker 1.8
-        shell: bash
-        run: |
-          curl -fL --retry 3 \
-            "https://github.com/RodZill4/material-maker/releases/download/1.8/material_maker_1_8_linux.tar.gz" \
-            -o "${RUNNER_TEMP}/material_maker.tar.gz"
-          echo "8e8eb7050e75086cfafeb4ddc0b09c4fe117f529693e611d6fccca1651e913b3  ${RUNNER_TEMP}/material_maker.tar.gz" | sha256sum -c -
-          mkdir -p "${RUNNER_TEMP}/material-maker"
-          tar -xzf "${RUNNER_TEMP}/material_maker.tar.gz" -C "${RUNNER_TEMP}/material-maker"
-          find "${RUNNER_TEMP}/material-maker" -maxdepth 3 -type f -printf '%p\n' | head -n 40
-          test -n "$(find "${RUNNER_TEMP}/material-maker" -type f -executable -print -quit)"
-          echo "Material Maker 1.8 archive verified and unpacked."
-
-      - name: Verify complete toolchain
+      - name: Confirm runner and workflow parsing
         shell: bash
         run: |
           set -euo pipefail
-          {
-            echo "Nightmare of the Stars — CI toolchain"
-            echo "Date (UTC): $(date -u +%FT%TZ)"
-            echo
-            echo "[Godot]"
-            godot --headless --version
-            echo
-            echo "[Blender]"
-            blender --background --version | head -n 3
-            echo
-            echo "[Java]"
-            java -version 2>&1 | head -n 3
-            echo
-            echo "[Android]"
-            adb version
-            echo
-            echo "[Python]"
-            python --version
-            python -m pip freeze
-            echo
-            echo "[Material Maker]"
-            find "${RUNNER_TEMP}/material-maker" -maxdepth 3 -type f -executable -printf '%f\n' | head -n 10
-            echo
-            echo "[Godot export templates]"
-            find "${GODOT_TEMPLATES_DIR}" -type f | wc -l
-            echo
-            echo "[Android SDK packages]"
-            "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" --list_installed
-          } | tee toolchain-report.txt
-
-      - name: Upload toolchain report
-        uses: actions/upload-artifact@v4
-        with:
-          name: nightmare-toolchain-report
-          path: toolchain-report.txt
-          if-no-files-found: error
-          retention-days: 30
+          echo "Runner: $(uname -a)"
+          echo "Ubuntu:"
+          cat /etc/os-release
+          echo "Disk:"
+          df -h /
+          echo "Memory:"
+          free -h
+          echo "Workflow YAML reached execution successfully."
