@@ -440,6 +440,8 @@ jobs:
           cp -a templates-extracted/templates/. "${TEMPLATE_HOME}/"
           test -s "${TEMPLATE_HOME}/android_debug.apk"
           test -s "${TEMPLATE_HOME}/android_release.apk"
+          GODOT_BIN="$(realpath "${GODOT_BIN}")"
+          test -x "${GODOT_BIN}"
           echo "${GODOT_BIN}" > "${RUNNER_TEMP}/godot-android-bin.txt"
           echo "Godot 4.8 Standard editor and Android export templates installed."
 
