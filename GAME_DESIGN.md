@@ -162,6 +162,20 @@ ChatGPT is responsible for inventing and composing:
 
 The user has explicitly said they will not prescribe the house design, furniture, or similar small details; ChatGPT should invent these in a way it can plan and implement coherently. Do not treat illustrative images or earlier assistant suggestions as approved final designs.
 
+### 5.8 User-proposed village name — York Village
+
+The user proposed **York Village** and asked for the Creative Director's assessment.
+
+Assessment:
+- The name is clear, memorable, and immediately communicates a settlement with a grounded, familiar identity.
+- “York” gives the place a distinctly English/British historical association. This can work if that cultural influence is intentional, but it may make players assume the setting draws directly from medieval England.
+- “Village” is understandable, though it can feel like a map label or descriptive suffix rather than part of a distinctive in-world proper name. **York** on its own may sound more natural in dialogue, while **York Village** can remain the formal location label in UI or documentation.
+- The name does not inherently communicate the community's horsemanship, labour, or defensive values; those should be conveyed through the settlement's design and culture, not forced into the name.
+
+**Creative Director recommendation:** Keep **York Village** as a strong candidate if the intended world has English-inspired naming. Consider using **York** as the spoken/local name and **York Village** as the full map label.
+
+**Status:** Awaiting the user's decision. Do not replace the current leading proposal or treat York as canon until approved.
+
 ### 5.7 Village name — creative proposal awaiting CEO approval
 
 The village has not yet been given a user-confirmed name. ChatGPT's current leading proposal is **Rukkan (رُكّان)**.
@@ -462,6 +476,12 @@ These items are intentionally left open rather than invented as story facts:
 - Added the creative name proposal **Rukkan (رُكّان)** as the current leading candidate.
 - Recorded Sarwan, Mirsan, and Aswar as alternatives with their intended tonal associations.
 - Marked all names as proposals awaiting the user's approval; none is established canon.
+
+### 2026-12-29 — Assessment of “York Village”
+
+- Recorded the user's proposed name York Village.
+- Added the Creative Director's assessment of its English/British historical association and the option of using “York” in dialogue with “York Village” as a map label.
+- Kept it as a candidate awaiting the user's decision; no canonical name change made.
 
 ## 15. Change Log
 ### 2026-12-29 — Relatives and close connections as a central mystery
