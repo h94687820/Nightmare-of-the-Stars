@@ -1,6 +1,7 @@
 name: Nightmare Visual Production Toolchain
+run-name: Manual visual toolchain validation
 
-on:
+"on":
   workflow_dispatch:
 
 permissions:
