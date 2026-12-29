@@ -124,6 +124,8 @@ Do not route ordinary tasks to AI Studio unnecessarily. Confirm its actual avail
 ### 4.1 Protagonist
 
 - **Working name:** Leo (temporary; not confirmed as final).
+- **Age:** 24 years old (user-confirmed; canonical for the current design).
+- **Age rationale:** The user chose 24 to preserve a youthful context and leave room for visible development during early adulthood; the user considers this period suitable for faster character progression.
 - **Reference:** User supplied a character-sheet image on 2026-12-29.
 - **Visible preliminary design:** Dark, somewhat messy hair; black sunglasses; dark formal long coat; dark scarf/high collar; dark gloves, trousers, and boots; predominantly black/purple presentation.
 - **Important clarification:** The formal outfit shown in the reference is not clothing Leo wears all the time. In the opening, he wears it after waking and choosing it from his wardrobe. He initially wakes in sleepwear.
@@ -733,3 +735,9 @@ These items are intentionally left open rather than invented as story facts:
 - Recorded the user's initial village zoning structure: residential homes, commerce, crafts, and independent/free shops.
 - Added a Creative Director proposal for sub-branches under commerce, crafts, and independent shops, distinguishing merchants/distributors from makers/repairers and individually run specialist outlets.
 - Marked all detailed business categories and layout guidance as proposals awaiting approval; no shop count, owners, guilds, prices, market schedule, or final town layout has been established.
+
+
+### 2026-12-29 — Leo's age confirmed by the user
+
+- Set Leo's canonical current age to **24 years old**, superseding the earlier proposed age of 26.
+- Recorded the user's narrative/design rationale: a youthful context and room for rapid-feeling development during early adulthood.
