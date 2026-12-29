@@ -128,7 +128,9 @@ Do not route ordinary tasks to AI Studio unnecessarily. Confirm its actual avail
 - **Education:** Graduated from a university in Visia with a **Bachelor's degree in General Mechanical Engineering**. His current occupation and whether he works as an engineer are not yet specified.
 - **Weapon design and fabrication:** Leo designed his own weapon using an engineering design of his own invention. He enlisted the help of an **unidentified friend**, a graduate of a craft-oriented university/program, to manufacture the required components.
 - **Weapon name:** **Kraydek (كرايدك)**.
-- **Weapon concept — weapon-generated magnetic effect:** The ammunition itself is ordinary/standard ammunition. The distinguishing fictional technology belongs to Kraydek itself, not to a special ammunition type. The weapon applies or generates the magnetic charge/effect associated with its shots, enabling them, according to the user's concept, to penetrate even metals and machinery/mechanical systems. This is science-fiction technology within the game's setting, not a claim about real-world weapon capability. The exact operating principle, limits, energy source, weapon form, and visual/audio presentation remain to be designed; do not invent them as canon.
+- **External appearance and form:** Kraydek has a classic, conventional firearm appearance — comparable in overall style to an ordinary classic gun/pistol. It is not oversized, exaggerated, bulky, bizarre, or overtly futuristic in appearance. Its distinctive feature is concealed within its internal design and technology, not its external silhouette.
+- **Ammunition:** Ordinary/standard ammunition; there is no special ammunition type.
+- **Internal technology:** The weapon itself contains the distinctive fictional technology/effect that enables its shots to penetrate metals and machinery/mechanical systems, according to the user's concept. The exact operating principle, limits, energy source, and audiovisual presentation remain unresolved. Do not invent them as canon.
 - **Age rationale:** The user chose 24 to preserve a youthful context and leave room for visible development during early adulthood; the user considers this period suitable for faster character progression.
 - **Reference:** User supplied a character-sheet image on 2026-12-29.
 - **Visible preliminary design:** Dark, somewhat messy hair; black sunglasses; dark formal long coat; dark scarf/high collar; dark gloves, trousers, and boots; predominantly black/purple presentation.
@@ -807,3 +809,9 @@ These items are intentionally left open rather than invented as story facts:
 - Clarified that Kraydek uses ordinary ammunition; there is no special magnetized ammunition type.
 - Established that the weapon itself is the source of its distinctive fictional magnetic technology/effect, which enables its shots to penetrate metals and machinery according to the concept.
 - Left the exact mechanism, limitations, energy source, and audiovisual presentation unresolved.
+
+
+### 2026-12-29 — Kraydek's classic exterior clarified
+
+- Clarified that Kraydek looks like a conventional classic firearm/pistol from the outside, not an oversized, exaggerated, strange, or visibly futuristic weapon.
+- Its special quality is in its internal design and technology; its ammunition remains ordinary.
