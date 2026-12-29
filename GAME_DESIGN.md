@@ -145,6 +145,7 @@ The supplied image is a preliminary appearance reference, not a complete final c
 The user has further defined Leo's personality and personal interests:
 
 - **Personality:** Indifferent, melancholic, and narcissistic. Preserve the established dark/quiet arrogance; do not turn him into a loud or cheerful show-off.
+- **Behavior in intense moments:** Even when events become powerful, tense, or dramatic, Leo may remain uninterested or openly indifferent. He may respond with joking sarcasm or a dry, humorous remark, and can give the impression that boredom has suddenly arrived on its own. This contrast is part of his characterization; it does not establish that he is incapable of fear or other genuine emotions.
 - **Fishing:** One of his preferred activities. As a child, he used to go fishing with his grandfather. This gives fishing a personal childhood connection, but the user has not yet specified the grandfather's identity beyond this relationship, his current status, or any further story significance.
 - **Childhood and grandfather:** Leo lived with his grandfather in Visia from childhood. He later chose to isolate himself outside the village to devote himself fully to training. He still visits his grandfather from time to time.
 - **Parents:** Their circumstances and role in Leo's life remain unspecified. Do not infer that they are deceased, absent, estranged, or otherwise characterize their status.
@@ -861,3 +862,10 @@ These items are intentionally left open rather than invented as story facts:
 - Recorded the surrounding region as temperate.
 - Recorded that Visia has many village masters/leaders whose identities and exact roles remain unknown.
 - Recorded Visia's moderate recognition throughout the eastern region, not worldwide fame.
+
+
+### 2026-12-29 — Leo's behavior during intense moments
+
+- Added the user's clarification that Leo may remain uninterested or indifferent during intense or dramatic moments.
+- Recorded his use of joking sarcasm and the impression that boredom has arrived on its own, even in moments that would normally provoke a strong reaction.
+- Clarified that this outward behavior does not mean Leo is incapable of fear or other genuine emotions.
