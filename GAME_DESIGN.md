@@ -230,6 +230,13 @@ The user has explicitly said they will not prescribe the house design, furniture
 
 ### 5.5 Educational institutions in Visia — user-confirmed
 
+The user also established preliminary world-ranking positions for Visia's three universities, within the planned wider university system across the game world:
+- **General university:** 19th.
+- **Craft university:** 28th.
+- **Technical university:** 43rd.
+
+These are the current preliminary rankings in the fictional world's university classification. The ranking authority, methodology, year/season, and whether the positions are permanent or periodically updated have not yet been defined.
+
 The user established that Visia contains:
 - One primary school.
 - One secondary school.
@@ -767,3 +774,10 @@ These items are intentionally left open rather than invented as story facts:
 - Recorded three universities in Visia: a general university, a technical university, and a craft university.
 - Recorded that Leo graduated from a university in Visia with a Bachelor's degree in General Mechanical Engineering.
 - Left the exact university Leo attended, the institutions' detailed faculties and structure, and Leo's current occupation unspecified.
+
+
+### 2026-12-29 — Preliminary world rankings for Visia's universities
+
+- Recorded the plan to introduce multiple universities across the wider game world.
+- Set Visia's preliminary university rankings in the fictional world's classification: general university **19th**, craft university **28th**, and technical university **43rd**.
+- Left the ranking authority, criteria, date/season, and update frequency unspecified.
