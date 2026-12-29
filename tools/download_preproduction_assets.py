@@ -27,7 +27,7 @@ ASSET_IDS = [
     "brass_candleholders",
     "brass_pot_01",
     "book_encyclopedia_set_01",
-    "barrel_01",
+    "Barrel_01",
 ]
 API = "https://api.polyhaven.com"
 
@@ -140,14 +140,21 @@ def main():
             folder.mkdir(parents=True, exist_ok=True)
             downloaded_files = []
 
-            def save_node(node, suggested_name):
+            def safe_relative_path(value):
+                candidate = Path(str(value).replace("\\\\", "/"))
+                if candidate.is_absolute() or ".." in candidate.parts:
+                    raise ValueError(f"Unsafe asset-relative path: {value}")
+                return Path(*[safe_name(part) for part in candidate.parts])
+
+            def save_node(node, suggested_name, preserve_relative=False):
                 url = node.get("url")
                 if not url:
                     return
                 raw = fetch_bytes(url)
-                parsed_name = Path(urlparse(url).path).name or suggested_name
-                filename = safe_name(parsed_name)
-                target = folder / filename
+                parsed_name = Path(urlparse(url).path).name or str(suggested_name)
+                rel = safe_relative_path(suggested_name) if preserve_relative else Path(safe_name(parsed_name))
+                target = folder / rel
+                target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_bytes(raw)
                 downloaded_files.append({
                     "file": str(target.relative_to(OUT)),
@@ -155,17 +162,20 @@ def main():
                     "sha256": hashlib.sha256(raw).hexdigest(),
                     "url": url,
                 })
-                if filename.lower().endswith(".zip"):
+                if target.suffix.lower() == ".zip":
                     safe_extract(target, folder / (target.stem + "_extracted"))
 
             save_node(file_node, asset_id)
 
-            # Some glTF entries reference external textures. Download every declared
-            # include dependency supplied alongside the selected glTF file.
-            includes = file_node.get("include", {})
+            # The API's include dependencies live on the selected format/resolution
+            # parent, not necessarily on the individual glTF leaf node.
+            parent = files_data
+            for key in file_path[:-1]:
+                parent = parent[key]
+            includes = parent.get("include", {}) if isinstance(parent, dict) else {}
             for include_name, include_node in includes.items() if isinstance(includes, dict) else []:
                 if isinstance(include_node, dict) and include_node.get("url"):
-                    save_node(include_node, str(include_name))
+                    save_node(include_node, str(include_name), preserve_relative=True)
 
             if not downloaded_files:
                 report["skipped"].append({"id": asset_id, "reason": "Selected glTF entry yielded no files"})
