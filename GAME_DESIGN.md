@@ -162,6 +162,22 @@ ChatGPT is responsible for inventing and composing:
 
 The user has explicitly said they will not prescribe the house design, furniture, or similar small details; ChatGPT should invent these in a way it can plan and implement coherently. Do not treat illustrative images or earlier assistant suggestions as approved final designs.
 
+### 5.7 Village name — creative proposal awaiting CEO approval
+
+The village has not yet been given a user-confirmed name. ChatGPT's current leading proposal is **Rukkan (رُكّان)**.
+
+Creative rationale:
+- The sound is firm and grounded, suitable for an established settlement rather than a whimsical fantasy hamlet.
+- It can evoke steadiness, foundations, and a community that takes pride in labour, horsemanship, and defending its home.
+- It is short and easy to remember and pronounce in Arabic.
+
+Alternative names considered:
+- **Sarwan (سَرْوان):** softer and more pastoral, suitable for a settlement shaped by woodland, fields, and river life.
+- **Mirsan (مِرْسان):** more strongly evokes horses, reins, and equestrian tradition.
+- **Aswar (أَسْوار):** suggests protection and defensive identity, but is more literal and may imply walls or fortifications.
+
+**Status:** These are naming proposals only. No village name becomes canon until the user approves one. The name should fit the world's own language and history once those are established.
+
 ### 5.6 Relatives and close connections — deliberately unrevealed
 
 The user clarified that Leo's relatives and other close connections have not yet been introduced because they have a very strong role in the story. Their disappearance is one of the story's major interconnected mysteries, described by the user as one of the lines/faces of a Rubik's Cube.
@@ -440,6 +456,12 @@ These items are intentionally left open rather than invented as story facts:
 - The target Android device/performance budget.
 - Exact Godot version, renderer, and development environment.
 - Final branch/Codespaces setup.
+
+### 2026-12-29 — Village naming proposals
+
+- Added the creative name proposal **Rukkan (رُكّان)** as the current leading candidate.
+- Recorded Sarwan, Mirsan, and Aswar as alternatives with their intended tonal associations.
+- Marked all names as proposals awaiting the user's approval; none is established canon.
 
 ## 15. Change Log
 ### 2026-12-29 — Relatives and close connections as a central mystery
