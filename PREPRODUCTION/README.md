@@ -1,48 +1,35 @@
 # Nightmare of the Stars — Pre-production Pack
 
-This folder prepares the opening slice while the user creates Leo's two character outfits/models.
+This folder prepares reusable assets for the opening slice while the user creates Leo's two character outfits/models.
 
 ## Source of truth
-
 - Full living design document: [../GAME_DESIGN.md](../GAME_DESIGN.md)
 - Opening sequence brief: [OPENING_SEQUENCE.md](OPENING_SEQUENCE.md)
 - Asset and license register: [ASSET_MANIFEST.md](ASSET_MANIFEST.md)
 
-Do not copy or rewrite the full story canon here. The packaged asset artifact includes the current `GAME_DESIGN.md` directly from this branch so the story and asset pack travel together.
+The packaged artifact includes the current \`GAME_DESIGN.md\` from this branch.
 
 ## What this pack is for
+Prepare reusable assets for the dream void and toy horse, Leo's bedroom and house interior, the forest clearing, river and fishing hut, food and household props, and the manor's architectural/interior PBR material library.
 
-Prepare reusable environment assets for:
-1. The dream void and brown toy horse.
-2. Leo's bedroom and house interior.
-3. The isolated forest clearing and cut stump.
-4. The short river and fishing hut.
-5. The food and household pickup props.
+Leo's final character model and both outfits are intentionally excluded: the user is creating those.
 
-Leo's final character model and both outfits are intentionally excluded: the user is creating those. No placeholder character should be mistaken for Leo's final model.
+## House texture library
+The pack downloads a curated set of CC0 Poly Haven 2K JPG PBR maps for stone masonry, plaster, timber, roof tiles, interior floors, polished wood, marble/stone, kitchen tiles, door wood, metal hardware, upholstery and wall finishes. Exact source assets and available map files are listed in \`house-texture-report.json\`.
+
+This is a source material library, not a finished shader setup. UV scale, map assignment, roughness balance, normal strength and Android import settings still need review once the manor model is chosen.
 
 ## Scene architecture
+- \`DreamSequence.tscn\`: cinematic sequence controller.
+- \`DreamEnvironment.tscn\`: void, atmosphere, lighting and particles.
+- \`DreamHorse.tscn\`: separate toy-horse prop.
+- \`OpeningArea.tscn\`: playable home/forest/river area.
+- \`Leo.tscn\`: user-supplied character integrated after delivery.
 
-The dream is a **cinematic scene**, not a geographic gameplay region:
-- `DreamSequence.tscn`: cinematic sequence controller.
-- `DreamEnvironment.tscn`: void, atmosphere, lighting and particles.
-- `DreamHorse.tscn`: separate toy-horse prop.
-- `OpeningArea.tscn`: playable home/forest/river area.
-- `Leo.tscn`: user-supplied character integrated after delivery.
-
-The cinematic scene will be instantiated by the opening flow, then hand off to the bedroom scene. Shared character/prop resources can be reused, but the dream environment remains separate from the world map.
+Do not assemble final scenes until Leo is delivered and the visual direction is agreed.
 
 ## Download
-
-The workflow `Pre-production Asset Pack` downloads the selected CC0 Poly Haven glTF assets, includes the story document and provenance records, validates archive contents, and uploads a ZIP artifact. The pack is a source library, not a finished level and not an assertion that all props are final art.
+The \`Pre-production Asset Pack\` workflow downloads selected CC0 Poly Haven models, curated house PBR maps, the current story document and provenance records. It validates and uploads a ZIP artifact.
 
 ## Quality gate
-
-Every imported asset must be reviewed for:
-- visual fit with the chosen art direction (still awaiting approval);
-- scale, origin, orientation and material correctness;
-- polygon/texture cost and LOD suitability for Android;
-- license/source record;
-- whether it is suitable as a final asset or only as a reference/blockout.
-
-Do not assemble the final scenes until the user has delivered Leo and the visual direction has been agreed.
+Review art-style fit, scale, orientation, UV scale, material correctness, Android texture/polygon cost, licensing and whether each asset is final art or only a reference. No downloaded asset is automatically considered final.
