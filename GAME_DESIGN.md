@@ -162,6 +162,16 @@ ChatGPT is responsible for inventing and composing:
 
 The user has explicitly said they will not prescribe the house design, furniture, or similar small details; ChatGPT should invent these in a way it can plan and implement coherently. Do not treat illustrative images or earlier assistant suggestions as approved final designs.
 
+### 5.9 Clarification of the York name — user-confirmed intent
+
+The user clarified that **York Village** was chosen spontaneously as a name for the settlement, with no intention to reference, hint at, or evoke any particular real-world place, country, culture, or historical tradition.
+
+Design implications:
+- Treat “York Village” as an original in-world place name.
+- Do not infer English/British architecture, culture, history, geography, or naming conventions from the word “York”.
+- Build the village's identity from the fictional world's established lore and the community values already supplied by the user.
+- The name is the user's chosen name for the village; retain it as the current project name unless the user changes it.
+
 ### 5.8 User-proposed village name — York Village
 
 The user proposed **York Village** and asked for the Creative Director's assessment.
@@ -482,6 +492,13 @@ These items are intentionally left open rather than invented as story facts:
 - Recorded the user's proposed name York Village.
 - Added the Creative Director's assessment of its English/British historical association and the option of using “York” in dialogue with “York Village” as a map label.
 - Kept it as a candidate awaiting the user's decision; no canonical name change made.
+
+### 2026-12-29 — Clarification: York Village has no real-world reference intent
+
+- Recorded the user's clarification that York Village was chosen spontaneously, not to allude to any real-world place, culture, country, or historical period.
+- Removed the earlier British/English-inspired interpretation as a design assumption.
+- Established that the fictional setting's architecture and culture must be developed from the game's own lore and the village's stated values.
+- Recorded York Village as the user's selected village name.
 
 ## 15. Change Log
 ### 2026-12-29 — Relatives and close connections as a central mystery
