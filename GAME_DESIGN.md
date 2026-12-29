@@ -126,6 +126,7 @@ Do not route ordinary tasks to AI Studio unnecessarily. Confirm its actual avail
 - **Working name:** Leo (temporary; not confirmed as final).
 - **Age:** 24 years old (user-confirmed; canonical for the current design).
 - **Education:** Graduated from a university in Visia with a **Bachelor's degree in General Mechanical Engineering**. His current occupation and whether he works as an engineer are not yet specified.
+- **Weapon design and fabrication:** Leo designed his own weapon using an engineering design of his own invention. He enlisted the help of an **unidentified friend**, a graduate of a craft-oriented university/program, to manufacture the required components. The weapon's exact type, design, capabilities, materials, and the friend's identity and specialty remain unspecified.
 - **Age rationale:** The user chose 24 to preserve a youthful context and leave room for visible development during early adulthood; the user considers this period suitable for faster character progression.
 - **Reference:** User supplied a character-sheet image on 2026-12-29.
 - **Visible preliminary design:** Dark, somewhat messy hair; black sunglasses; dark formal long coat; dark scarf/high collar; dark gloves, trousers, and boots; predominantly black/purple presentation.
@@ -781,3 +782,10 @@ These items are intentionally left open rather than invented as story facts:
 - Recorded the plan to introduce multiple universities across the wider game world.
 - Set Visia's preliminary university rankings in the fictional world's classification: general university **19th**, craft university **28th**, and technical university **43rd**.
 - Left the ranking authority, criteria, date/season, and update frequency unspecified.
+
+
+### 2026-12-29 — Leo's self-designed weapon and unidentified craft-graduate friend
+
+- Recorded that Leo created the engineering design for his own weapon.
+- Recorded that he relied on an unidentified friend, who is a craft graduate, to manufacture the necessary parts.
+- Preserved the friend's identity as unknown and left the weapon's type, design details, capabilities, materials, and the friend's specific craft specialty unresolved.
