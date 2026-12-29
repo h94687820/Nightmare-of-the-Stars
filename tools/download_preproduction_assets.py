@@ -21,6 +21,8 @@ REPORT = OUT / "asset-download-report.json"
 USER_AGENT = "NightmareOfTheStars-Preproduction/1.0 (GitHub Actions asset pack)"
 ASSET_IDS = [
     "tree_stump_01",
+    "tree_small_02",
+    "pine_sapling_small",
     "dead_tree_trunk_02",
     "boulder_01",
     "ArmChair_01",
