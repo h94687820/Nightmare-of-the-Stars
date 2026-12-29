@@ -130,7 +130,7 @@ Do not route ordinary tasks to AI Studio unnecessarily. Confirm its actual avail
 - **Weapon name:** **Kraydek (كرايدك)**.
 - **External appearance and form:** Kraydek has a classic, conventional firearm appearance — comparable in overall style to an ordinary classic gun/pistol. It is not oversized, exaggerated, bulky, bizarre, or overtly futuristic in appearance. Its distinctive feature is concealed within its internal design and technology, not its external silhouette.
 - **Ammunition:** Ordinary/standard ammunition; there is no special ammunition type.
-- **Internal technology:** The weapon itself contains the distinctive fictional technology/effect that enables its shots to penetrate metals and machinery/mechanical systems, according to the user's concept. The exact operating principle, limits, energy source, and audiovisual presentation remain unresolved. Do not invent them as canon.
+- **Internal technology:** The weapon itself contains the distinctive fictional magnetic technology/effect that enables its ordinary-ammunition shots to penetrate metals and machinery/mechanical systems, according to the user's concept. Its magnetic energy is sourced from kinetic energy: exposure to movement charges the weapon by supplying/collecting kinetic energy and converting it into magnetic charge. If the weapon remains stationary for an extended period, its stored energy may gradually leak away (energy leakage), potentially depleting the charge. Movement therefore replenishes or builds its charge, while prolonged stillness can reduce it. The exact conversion mechanism, charging rate, leakage rate, capacity, operating limits, and audiovisual presentation remain unspecified; do not invent them as canon. Do not invent them as canon.
 - **Age rationale:** The user chose 24 to preserve a youthful context and leave room for visible development during early adulthood; the user considers this period suitable for faster character progression.
 - **Reference:** User supplied a character-sheet image on 2026-12-29.
 - **Visible preliminary design:** Dark, somewhat messy hair; black sunglasses; dark formal long coat; dark scarf/high collar; dark gloves, trousers, and boots; predominantly black/purple presentation.
@@ -815,3 +815,12 @@ These items are intentionally left open rather than invented as story facts:
 
 - Clarified that Kraydek looks like a conventional classic firearm/pistol from the outside, not an oversized, exaggerated, strange, or visibly futuristic weapon.
 - Its special quality is in its internal design and technology; its ammunition remains ordinary.
+
+
+### 2026-12-29 — Kraydek's kinetic-energy charging and idle leakage
+
+- Established that Kraydek derives the energy for its magnetic technology from kinetic energy.
+- Exposure to movement charges the weapon; its internal system uses that kinetic energy to build magnetic charge.
+- Prolonged stillness can cause stored energy to leak away gradually and may eventually deplete the weapon's charge.
+- The weapon's classic external appearance and ordinary ammunition remain unchanged.
+- Left the exact energy-conversion mechanism, what forms of movement are sufficient, charging and leakage rates, capacity, and operational thresholds unspecified.
