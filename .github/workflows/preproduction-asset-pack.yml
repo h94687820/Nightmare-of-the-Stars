@@ -39,6 +39,23 @@ jobs:
         run: |
           set -euo pipefail
           python tools/download_house_textures.py
+      - name: Rebuild ZIP with the newly downloaded house textures
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          import zipfile
+          root = Path("build/nightmare-preproduction-pack")
+          archive = Path("build/NightmareOfTheStars_Preproduction_AssetPack.zip")
+          archive.parent.mkdir(parents=True, exist_ok=True)
+          if archive.exists():
+              archive.unlink()
+          with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
+              for file in root.rglob("*"):
+                  if file.is_file():
+                      zf.write(file, file.relative_to(root.parent))
+          print("Rebuilt archive with models, story, reports and house textures:", archive.stat().st_size, "bytes")
+          PY
       - name: Validate models, textures, provenance and package
         run: |
           set -euo pipefail
