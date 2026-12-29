@@ -174,15 +174,15 @@ Do not portray the failure as proof that Leo lacks precision-shooting skill: the
 The user has established that every character in the story has two modes/states:
 
 1. **Ordinary mode:** the character's regular state.
-2. **“Core of Agitation” (كور التهيج):** a heightened state in which the character uses the maximum of their abilities and available potential at that point.
+2. **“Core of Agitation” (كور التهيج):** a loss-of-control state. It is not an ordinary, consciously chosen combat mode or a deliberate power-up that a character simply activates at will. In this state, the character loses control and uses the maximum of their abilities and available potential at that point.
 
 **Important power-scaling clarification:**
 - “Maximum” is relative to the character's current level/rank, not necessarily the absolute ceiling they could ever reach.
-- For example, a character at rank/level **A** may be using their full available capacity in this state, while that capacity may be surpassed if the character later reaches **SS**.
+- For example, a character at rank/level **A** may express their full available capacity in this state, while that capacity may be surpassed if the character later reaches **SS**.
 - Therefore, do not treat a character's Core of Agitation at rank A as equal to their ultimate possible power at SS.
 - This two-mode concept applies to every character in the story, not only Leo.
 
-**Still unconfirmed:** the exact mechanics, activation conditions, duration, costs, visual/audio effects, drawbacks, rank system beyond the user's A and SS examples, and whether the English label should be rendered differently. Do not invent these as canon until clarified.
+**Still unconfirmed:** what causes the loss of control, whether it can be resisted or ended, duration, physical/psychological consequences, visual/audio effects, rank system beyond the user's A and SS examples, and whether the English label should be rendered differently. Do not invent these as canon until clarified.
 
 ## 5. Setting and Initial Geographic Facts
 
@@ -610,3 +610,10 @@ These items are intentionally left open rather than invented as story facts:
 - Defined the latter, per the user, as using the character's maximum abilities and potential available at their current level.
 - Clarified with the user's A-to-SS example that a character's maximum at rank A is not necessarily their ultimate maximum if they later reach SS.
 - Left activation, duration, costs, drawbacks, detailed rank structure, and final English terminology unresolved.
+
+
+### 2026-12-29 — Core of Agitation clarified as loss of control
+
+- Clarified that Core of Agitation is used only as a form/state of losing control.
+- Explicitly distinguished it from a consciously selected or freely activated combat power-up.
+- Left the cause, resistance, duration, ending conditions, and consequences of the loss of control unresolved.
