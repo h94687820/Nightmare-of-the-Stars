@@ -446,9 +446,18 @@ jobs:
       - name: Create Godot Android export smoke project
         shell: bash
         run: |
-          set -euo pipefail
-          GODOT_BIN="$(cat "${RUNNER_TEMP}/godot-android-bin.txt")"
+          set -euxo pipefail
+          echo "RUNNER_TEMP=${RUNNER_TEMP}"
+          echo "ANDROID_HOME=${ANDROID_HOME}"
+          echo "ANDROID_SDK_ROOT=${ANDROID_SDK_ROOT}"
+          echo "JAVA_HOME=${JAVA_HOME}"
+          GODOT_PATH_FILE="${RUNNER_TEMP}/godot-android-bin.txt"
+          test -s "${GODOT_PATH_FILE}"
+          GODOT_BIN="$(cat "${GODOT_PATH_FILE}")"
+          echo "Godot binary path: ${GODOT_BIN}"
           test -x "${GODOT_BIN}"
+          test -s "${ANDROID_HOME}/platforms/android-36/android.jar"
+          test -x "${JAVA_HOME}/bin/java"
           PROJECT="${RUNNER_TEMP}/godot-android-smoke"
           mkdir -p "${PROJECT}"
           cat > "${PROJECT}/project.godot" <<'PROJECT'
@@ -520,7 +529,25 @@ jobs:
           export/android/android_sdk_path = "${ANDROID_HOME}"
           export/android/java_sdk_path = "${JAVA_HOME}"
           SETTINGS
-          "${GODOT_BIN}" --headless --editor --path "${PROJECT}" --quit 2>&1 | tee godot-android-import.txt
+          echo "===== Godot editor settings ====="
+          cat "${HOME}/.config/godot/editor_settings-4.tres"
+          echo "===== Godot version ====="
+          "${GODOT_BIN}" --headless --version
+          echo "===== Godot Android project import (verbose) ====="
+          set +e
+          "${GODOT_BIN}" --headless --verbose --editor --path "${PROJECT}" --quit 2>&1 | tee godot-android-import.txt
+          GODOT_STATUS=${PIPESTATUS[0]}
+          set -e
+          echo "Godot editor import exit code: ${GODOT_STATUS}"
+          if [ "${GODOT_STATUS}" -ne 0 ]; then
+            echo "===== Godot diagnostic context ====="
+            ls -la "${HOME}/.config/godot" || true
+            ls -la "${ANDROID_HOME}/platforms/android-36" | head -n 20 || true
+            java -version 2>&1 || true
+            echo "===== Captured Godot output ====="
+            cat godot-android-import.txt || true
+            exit "${GODOT_STATUS}"
+          fi
           echo "${GODOT_BIN}" > "${RUNNER_TEMP}/godot-android-smoke-bin.txt"
           echo "${PROJECT}" > "${RUNNER_TEMP}/godot-android-smoke-project.txt"
 
