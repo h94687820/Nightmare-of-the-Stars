@@ -30,7 +30,7 @@ The workflow attempts to retrieve glTF-compatible files for these exact Poly Hav
 | `brass_candleholders` | Interior lighting prop | House |
 | `brass_pot_01` | Kitchen prop | House |
 | `book_encyclopedia_set_01` | Shelf/table dressing | House |
-| `barrel_01` | Storage prop; use only if it fits the setting | Fishing hut / exterior |
+| `Barrel_01` | Storage prop; use only if it fits the setting | Fishing hut / exterior |
 
 The download script checks the live API and only downloads glTF/glB-compatible entries. If an ID or format is unavailable, it records the reason instead of silently substituting a different asset.
 
