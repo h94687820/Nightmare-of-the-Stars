@@ -242,7 +242,9 @@ The user's latest clarification establishes the social and ideological reason Le
 - The village community values the idea of working and earning through effort.
 - The villagers value horsemanship and the defensive tradition/culture associated with it.
 - Leo considers that way of life unsuitable for him.
-- Leo admires the **Team of Abilities** (فريق القدرات), described by the user as a power within the world's broader forces, which also include the knights.
+- Leo admires the **Team of Abilities** (فريق القدرات).
+- The user clarified that the people referred to as أصحاب القدرات rely on their physical capabilities and ordinary, conventional tools in attack and defence. They are not supernatural beings and their abilities are not magical or fantastical powers.
+- The Team of Abilities is comparable to a higher-level/elite force within the world's social and defensive order; this is a description of its standing, not a claim that it is a supernatural force.
 - Leo dislikes spending his time working.
 - His personality combines narcissism and arrogance with a melancholic/dark quality: **melancholic arrogance** rather than cheerful or loud boastfulness.
 
@@ -576,3 +578,10 @@ These items are intentionally left open rather than invented as story facts:
 - Recorded that Leo applied for and took the Team of Abilities entrance examination.
 - Recorded that he failed in the first stage, which involved facing enemies alongside experienced/professional fighters.
 - Left the cause of failure, opponents, accompanying professionals, rules, and consequences unspecified.
+
+
+### 2026-12-29 — Clarification of the Team of Abilities
+
+- Clarified that أصحاب القدرات use physical capabilities and ordinary/conventional tools for attack and defence; they do not possess supernatural or magical powers.
+- Clarified that the Team of Abilities is comparable to a higher-level/elite force, not a fantastical or supernatural force.
+- Corrected the earlier wording that could imply a supernatural faction or power.
