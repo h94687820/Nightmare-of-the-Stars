@@ -162,7 +162,26 @@ Design implications (creative implementation guidance, not additional story cano
 
 
 
-### 4.3 Failed Team of Abilities entrance examination — user-confirmed
+### 4.3 Additional profile, physical traits, status, and recognition — user-confirmed
+
+- **Preferred colors:** Black and blackish purple (very dark purple).
+- **Height:** To be determined visually from the user's supplied reference image. No exact numerical height has been established; do not invent a measurement.
+- **Languages:** Arabic and English. The user's statement establishes both languages in Leo's profile; proficiency levels, fluency, and primary language are unspecified.
+- **Dominant arm:** Right.
+- **Dominant foot:** Right.
+- **Muscular capability:** Moderate.
+- **Eye color:** Black / blackish purple (very dark purple).
+- **Social status / designation:** Citizen / explorer.
+- **Awards and achievements:**
+  - Two academic-excellence awards, received in the penultimate and the preceding stage/year of secondary school. The exact school-year labels and award titles are not yet specified.
+  - A **shooting/marksmanship semi-final award**. The exact competition, date, and whether this was a tournament or another event remain unspecified.
+- **Home region climate/type:** Temperate.
+- **Village leadership / masters:** The user states that there are many village masters/leaders, but they are unidentified. Their exact title, role, authority, and identities remain unresolved.
+- **Visia's regional recognition:** Visia has a moderate level of recognition across the entire eastern part of the world/region. Do not inflate this to worldwide fame or reduce it to a purely local reputation.
+
+Do not infer a precise height from the image without a reliable scale reference, and do not invent proficiency levels, award names, leadership identities, or additional titles.
+
+### 4.4 Failed Team of Abilities entrance examination — user-confirmed
 
 - Leo previously applied to take the entrance examination for the **Team of Abilities**.
 - He took part in the examination but failed during its **first stage**; he did not progress beyond that stage.
@@ -179,7 +198,7 @@ Do not portray the failure as proof that Leo lacks precision-shooting skill: the
 
 
 
-### 4.4 Character states: ordinary mode and “Core of Agitation” — user-confirmed concept
+### 4.5 Character states: ordinary mode and “Core of Agitation” — user-confirmed concept
 
 The user has established that every character in the story has two modes/states:
 
@@ -832,3 +851,13 @@ These items are intentionally left open rather than invented as story facts:
 - This replaces the earlier interpretation of the clothing as simply a generic formal outfit: its appearance has an in-world institutional identity.
 - Did not equate فريق القوات with فريق القدرات; their relationship has not been established.
 - Did not infer from the uniform alone whether Leo is currently an official member, former member, candidate, or wears it for another reason; that status remains unspecified unless clarified by the user.
+
+
+### 2026-12-29 — Leo's expanded profile and Visia's regional recognition
+
+- Added Leo's preferred colors, visual-height reference (without inventing a numerical measurement), Arabic and English languages, right-dominant arm and foot, moderate muscular capability, and black/blackish-purple eye color.
+- Recorded his status as citizen/explorer.
+- Added two secondary-school academic-excellence awards and a shooting/marksmanship semi-final award, preserving unspecified award titles and exact event details.
+- Recorded the surrounding region as temperate.
+- Recorded that Visia has many village masters/leaders whose identities and exact roles remain unknown.
+- Recorded Visia's moderate recognition throughout the eastern region, not worldwide fame.
