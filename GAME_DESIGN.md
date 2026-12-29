@@ -1,340 +1,435 @@
 # Nightmare of the Stars
-## Game Design Document
+## Game Design Document (Living Document)
 
-> Living design document. Update this file whenever a game feature, asset standard, technical decision, or design detail is added or changed.
-> Last updated: 2026-12-25
-> Status: Pre-production / planning
+> Canonical living design document. Update after every new game-related message that adds, changes, clarifies, or approves information. Preserve prior decisions, mark proposals as proposals, and never silently invent canon.
+> Last updated: 2026-12-29
+> Status: Story intake and pre-production; no implementation started in this update.
 
 ---
 
-## 1. Project Overview
+## 1. Project Identity
 
-**Game title:** Nightmare of the Stars  
-**Target platform:** Android  
-**Genre:** 3D action RPG  
-**Setting:** Science fiction (Sci-Fi)  
-**Combat style:** Soulslike  
-**Camera:** Third-person  
-**World structure:** Linear, chapter- and area-based; not open world  
-**Initial mode:** Single-player  
-**Future direction:** Keep the architecture extensible for possible multiplayer, but do not implement networking in the initial development.
+- **Title:** Nightmare of the Stars
+- **Repository:** https://github.com/h94687820/Nightmare-of-the-Stars
+- **Target platform:** Android
+- **Engine direction:** Godot (exact version and renderer to be verified before implementation)
+- **Genre/direction:** 3D action RPG with Soulslike-inspired combat
+- **Camera:** Third-person
+- **World structure:** Linear, connected areas; not an unrestricted open world
+- **Initial mode:** Single-player
+- **Setting:** An ancient-era world with a distinctive modern-development character or aesthetic. The exact visual and technological interpretation is still to be developed from the story.
+- **Production approach:** Incremental, playable-slice development. Build, inspect, test, and approve one bounded part at a time. Do not attempt to build the whole game or whole opening area in one large step.
 
-The project is intended to be a substantial, long-term RPG. The current document records agreed direction and proposals; unapproved story, balance, and content details remain provisional.
+The project is intended to be substantial and long-term. Design ambition must be balanced against actual tooling, production capacity, and Android performance.
 
-## 2. Core Creative Direction
+## 2. Studio Structure and Responsibility Assignment
 
-The proposed setting features fallen advanced civilizations, abandoned facilities, lost colonies, hostile machines and creatures, energy weapons, and advanced combat technology.
+The project uses a virtual-studio role structure. These are responsibilities assigned to participants/tools, not claims that separate human departments exist.
 
-The world is planned as a sequence of connected chapters and explorable areas rather than one enormous open world.
+### 2.1 CEO and character team — User
 
-### 2.1 Provisional chapter names
+The user is:
+- CEO / project owner and final decision-maker.
+- Owner of the game's overall vision and approval of major creative direction.
+- Responsible for creating character models and character assets, including the protagonist model and appearance.
+- Responsible for character design decisions and supplying models/assets for the agreed production pipeline.
 
-These are working ideas only and are **not yet final story decisions**:
+The user does not need to specify every environmental detail, furniture item, prop, or layout. The user supplies the story and essential facts; ChatGPT is explicitly trusted to create a coherent, original, technically feasible interpretation of the world and its details.
 
-1. Chapter 01 — The Awakening
-2. Chapter 02 — The Lost Colony
-3. Chapter 03 — The Machine Graveyard
-4. Chapter 04 — The Forbidden Sector
-5. Final Chapter — The Core
+### 2.2 ChatGPT — Game Director, Creative Director, Executive Producer, and production teams
 
-The plot, protagonist, factions, characters, lore, and ending have not yet been finalized.
+ChatGPT's assigned responsibilities:
 
-## 3. Gameplay Systems
+**Game Director**
+- Turn the user's story and goals into a playable game plan.
+- Coordinate systems, progression, pacing, player objectives, and integration.
+- Set implementation priorities and define manageable milestones.
+- Protect consistency between narrative, gameplay, and technical design.
 
-### 3.1 Player controller
+**Creative Director**
+- Invent geography, terrain, environment composition, architecture, village layout, roads, bridges, rivers, farms, vegetation, props, villagers, enemies, and environmental storytelling.
+- Choose the visual language and atmosphere of each area.
+- Make creative decisions independently where the user has delegated them, rather than repeatedly asking the user to specify minor details.
+- Keep inventions consistent with the supplied story and distinguish proposals from confirmed story facts.
 
-Planned player states:
+**Executive Producer**
+- Maintain the production plan, dependencies, milestones, risks, and progress records.
+- Keep scope controlled and prevent unnecessary rework.
+- Ensure work is split into verifiable increments and that failures or incomplete tasks are reported.
 
-- Idle
-- Moving
-- Sprinting
-- Dodging
-- Attacking
-- Blocking
-- Staggered
-- Dead
+**Animation team**
+- Plan and implement skeletons, rigging, skinning/weight binding, IK where useful, animation state integration, and deformation checks.
+- Use Blender and/or automatable lightweight tools where practical.
+- Validate each user-supplied model; do not promise perfect automatic rigging for every topology.
 
-Planned capabilities include movement, sprinting, jumping, dodging, combat input, and mobile touch controls.
+**Environment team**
+- Research and source suitable open-source or permissively licensed environment assets.
+- Check actual license terms and engine compatibility; free does not automatically mean open source or unrestricted.
+- Create or adapt terrain, vegetation, buildings, props, materials, and area composition.
+- Prefer neutral interchange formats such as GLB/glTF where practical, and convert/validate assets before use.
 
-### 3.2 Soulslike combat
+**Programming team**
+- Implement the Godot project, player controller, camera, interaction, gameplay systems, NPCs, enemies, quests/objectives, UI, saving, and Android integration.
+- Keep code modular, testable, and appropriate for the target device.
 
-Planned combat systems:
+**Audio team**
+- Plan and integrate sound effects, ambience, music, spatial audio, and audio feedback.
+- Use properly licensed or original audio assets and verify formats and runtime performance.
 
-- Light and heavy attacks
-- Hit detection and damage calculation
-- Dodge controller
-- Blocking and parrying
-- Lock-on targeting
-- Poise and stagger reactions
-- Animation events to define precise attack and hit windows
-- Weapon- and attribute-based damage
+These are ChatGPT's assigned roles, but actual execution is limited to tools and environments available in the current session or connected services. ChatGPT must clearly identify work that requires an external development environment, local device, GPU, human artistic correction, or a tool that is not currently available. It must never claim to have executed or tested work without evidence.
 
-Final combat timings, costs, damage values, and balance are not yet decided.
+### 2.3 Claude — QA and testing team
 
-### 3.3 Stamina
+Claude is assigned as the independent QA/review role:
+- Review code and implementation plans.
+- Inspect changes for defects, omissions, regressions, and consistency.
+- Help design test cases and edge-case checks.
+- Review build/test reports and identify unverified requirements.
 
-Planned behavior:
+Claude's review is not automatic proof of correctness. Test results must be evidenced by actual execution where possible. ChatGPT coordinates fixes and retesting; the user retains final project approval.
 
-- Dodges, attacks, and blocks consume stamina.
-- Stamina regenerates after a configurable delay.
-- Actions requiring stamina should be rejected when insufficient stamina is available.
-- Maximum stamina, consumption values, regeneration rate, and delay will be tuned through gameplay testing.
+### 2.4 AI Studio — Critical development tasks
 
-### 3.4 Camera and mobile controls
+AI Studio is assigned as support for critical cases that require a real development environment or capabilities unavailable in the regular working environment, such as:
+- Tasks needing a full IDE or project runtime.
+- Heavy builds or tooling unavailable in the current session.
+- Work requiring a genuine development environment, specialized runtime, or additional compute.
 
-Planned camera direction:
+Do not route ordinary tasks to AI Studio unnecessarily. Confirm its actual available capabilities before assigning work; do not assume it has a specific GPU, storage, persistence, or project access until verified.
 
-- Third-person follow camera
-- Godot SpringArm3D and Camera3D as the initial implementation approach
-- Touch-drag camera look
-- Lock-on camera focus
-- Collision handling to reduce camera clipping through walls
-- On-screen movement and combat controls
+### 2.5 Decision rights and collaboration
 
-The touch layout must avoid conflicts between movement input and camera gestures.
+- The user is CEO and has final approval over major changes to the game's identity, story canon, and overall direction.
+- ChatGPT has delegated authority to make day-to-day creative and technical proposals and implementation choices within the approved direction.
+- ChatGPT should challenge a technically harmful choice and explain the risk with a feasible alternative rather than silently implementing a damaging solution.
+- Claude reviews; AI Studio assists with critical environment-dependent work; neither replaces the user's final authority.
+- Do not invent story facts, change the user's supplied plot, or add major plot events without approval.
+- Environmental and production details that the user has delegated to ChatGPT should be designed proactively rather than sent back as a long list of questions.
 
-### 3.5 Enemy AI
+## 3. Core Production Principles
 
-Proposed enemy states:
+1. **Incremental construction:** Work on one bounded component or playable slice at a time. Do not build the entire game at once.
+2. **Story-first design:** Read the supplied story and extract its confirmed facts before inventing environments or mechanics.
+3. **Creative ownership within delegation:** ChatGPT designs the map, terrain, architecture, environmental details, and local content unless the user later changes that delegation.
+4. **Technical feasibility:** Every proposal must be checked against Godot, Android constraints, available tools, asset licensing, and realistic production effort.
+5. **Playable verification:** A feature is not complete merely because code or assets exist. Test the behavior in the engine or clearly label it untested.
+6. **No false completion:** A successful export/build does not prove the game is playable or bug-free. Report each failed, skipped, blocked, and untested requirement.
+7. **Preserve work:** Keep GitHub as the durable source of truth; commit and verify completed work on the intended branch.
+8. **No bulk implementation:** Avoid creating a large collection of unverified assets or systems in one pass. Build a small working foundation, validate it, then expand.
+9. **Asset provenance:** Record source and license for external assets. Never treat “free download” as proof of open-source or commercial-use permission.
+10. **Mobile-aware design:** Make visual and gameplay choices with Android memory, CPU/GPU limits, storage, input, and thermal constraints in mind.
+
+## 4. Character Reference and Protagonist
+
+### 4.1 Protagonist
+
+- **Working name:** Leo (temporary; not confirmed as final).
+- **Reference:** User supplied a character-sheet image on 2026-12-29.
+- **Visible preliminary design:** Dark, somewhat messy hair; black sunglasses; dark formal long coat; dark scarf/high collar; dark gloves, trousers, and boots; predominantly black/purple presentation.
+- **Important clarification:** The formal outfit shown in the reference is not clothing Leo wears all the time. In the opening, he wears it after waking and choosing it from his wardrobe. He initially wakes in sleepwear.
+- **Personality notes established by the user:** Narcissistic and notably indifferent; when he notices two suspicious black-clothed observers while fishing, he does not give them much attention.
+- **Weapon:** A handgun is his initial primary weapon in the described opening.
+
+The supplied image is a preliminary appearance reference, not a complete final character specification. The user creates the character model. ChatGPT is responsible for proposing the rig and animation pipeline after receiving a model.
 
-- Patrol
-- DetectPlayer
-- Chase
-- Attack
-- Recovery
-- Search
-- Staggered
-- Dead
+## 5. Setting and Initial Geographic Facts
 
-Proposed enemy archetypes:
+### 5.1 World character
 
-- Scout
-- Heavy
-- Ranged
-- Elite
-- Boss
+The setting is described as an ancient era with a modern-development flavour. This is a creative contrast to be interpreted through architecture, infrastructure, objects, materials, and level of development. Do not assume a specific real-world historical period or technology level without story support.
+
+### 5.2 Relative map placement already specified by the user
+
+- The village is in the **northeastern** part of the map, relatively close to the centre.
+- Leo's home is in the **southeastern** part of the map, relatively close to the centre.
+- The home is isolated in a forest, away from the village.
+- A short river separates the village and the home.
+- A small fishing hut is beside the river and close to Leo's home.
 
-Boss encounters may include multiple phases, telegraphed attacks, and weaknesses. These are design targets, not implemented features.
+These are relative placement constraints, not a finalized map scale or measured coordinates.
 
-### 3.6 RPG progression
+### 5.3 Creative direction delegated to ChatGPT
 
-Planned attributes and systems:
+ChatGPT is responsible for inventing and composing:
+- Overall map silhouette and playable-region boundaries.
+- Terrain height, slopes, valleys, forest clearings, and sightlines.
+- Mountains, hills, rivers, riverbanks, bridges, paths, roads, and crossings.
+- Village footprint, streets, buildings, landmarks, and surrounding farmland.
+- Leo's house exterior/interior, furniture, rooms, storage, and nearby props.
+- Fishing hut and riverside details.
+- Villagers, wildlife, enemies, observers, and their placement/behaviour when story permits.
+- Environmental storytelling, lighting, weather, atmosphere, and points of interest.
 
-- Health
-- Stamina
-- Strength
-- Defense
-- Energy
-- Resistance
-- XP and levels
-- Skill trees
-- Inventory
-- Equipment
-- Weapon upgrades
+The user has explicitly said they will not prescribe the house design, furniture, or similar small details; ChatGPT should invent these in a way it can plan and implement coherently. Do not treat illustrative images or earlier assistant suggestions as approved final designs.
 
-### 3.7 World, quests, and dialogue
+### 5.4 Geographic design constraints
 
-Planned systems:
+- Preserve the user's north-east / south-east relative placement.
+- The river must remain short in the initial described relationship and separate village and home.
+- The fishing hut must be near both the river and Leo's home.
+- Keep the first playable area compact and meaningful. Expand the world later.
+- Do not reveal or build the entire world at once.
+- The village, mountains, farms, bridges, and distant areas may be represented initially through silhouettes, vistas, or blocked routes if they are outside the first playable slice.
 
-- Chapter and area progression
-- Area transitions
-- NPCs
-- Dialogue manager
-- Quest manager
-- Objectives
-- Rewards
+## 6. Opening Story — User-Supplied Canon
 
-### 3.8 Save system
+This section records the user's story as provided. It should not be silently rewritten.
 
-Plan a versioned save format so future changes to game data can be migrated without unnecessarily invalidating existing saves.
+### 6.1 Dream / void sequence
 
-## 4. Technical Direction
+1. The game begins with Leo in a dark environment where there is no visible ground or other recognizable object—only emptiness/void.
+2. Leo wears the formal outfit shown in the reference image.
+3. The camera position, lens, framing, and movement are to be designed by ChatGPT.
+4. Leo slowly walks forward with imposing presence and a melancholy-dominated emotional state.
+5. He looks right and left, but the surroundings remain pitch-dark.
+6. A brown toy horse doll appears on the ground.
+7. Leo bends down to pick it up.
+8. Before he touches it, the toy tears apart and evaporates like steam/vapour.
+9. An alarm rings.
+10. Leo wakes up wearing sleepwear.
 
-### 4.1 Engine and language
+### 6.2 Waking and leaving the house
 
-**Proposed engine:** Godot 4.x  
-**Proposed scripting language:** GDScript  
-**Target architecture:** Android ARM64
+1. Leo appears not to care much about the dream.
+2. He turns off the alarm.
+3. He gets up, goes to his wardrobe, and takes his formal clothes.
+4. He leaves the house.
+5. His house is isolated in the forest, away from the village.
+6. He sits on a cut tree beside the house.
+7. He says: **“حسناً، لا بأس بجولة بسيطة”** / “Well, no harm in a little walk.”
+8. The player then receives control.
 
-The engine version and renderer must be confirmed during environment setup and device testing.
+### 6.3 First playable objective: explore the house and surroundings
 
-### 4.2 Asset formats
+- The first objective is to explore the house and nearby area.
+- The player can inspect and explore the interior and surroundings.
+- Optional/available pickups described by the user:
+  - Two apples from the refrigerator.
+  - One loaf of bread.
+  - One piece of raw beef.
+  - Leo's handgun.
+- The exact room arrangement, furniture, item placement, interaction prompts, and house architecture are delegated to ChatGPT to invent.
 
-Initial interchange recommendations:
+The availability and pickup logic should be designed so optional food collection does not block the main progression unless the user later specifies otherwise. The handgun is available to be collected during this exploration; its exact placement is a creative design decision.
 
-| Asset | Preferred format |
-|---|---|
-| Characters, environment meshes, weapons, rigged models | GLB / glTF |
-| Textures | PNG or WebP |
-| Audio | WAV or OGG |
+### 6.4 Fishing objective
 
-GLB is the proposed primary interchange format between Blender and Godot. Export settings and compatibility must be validated with the reference character before becoming a strict production standard.
+1. After the house exploration stage, the next objective directs Leo to fish.
+2. Leo goes to the small hut beside the river, near his house.
+3. He takes a fishing rod from the hut.
+4. He begins fishing.
+5. While fishing, he notices two figures in black clothing watching him.
+6. Leo does not give them much attention because of his narcissistic and indifferent nature.
+7. He completes the fishing activity.
+8. He returns to his nearby house and enters it.
+9. **The supplied opening sequence stops here.** Do not invent what happens after he enters the house without receiving more story from the user.
 
-### 4.3 Rendering and Android performance
+The exact fishing interaction, duration, catch count, and whether all catches are required remain to be designed. Do not add an attack or confrontation with the two observers in this opening segment unless the user later supplies it.
 
-Godot Mobile or Compatibility renderer are candidates. The final choice must be based on tests on the target Android device(s), visual requirements, and performance.
+## 7. Initial Playable Slice — Production Interpretation
 
-Avoid relying on expensive real-time cloth simulation on mobile. Prefer rigged clothing, auxiliary bones, and baked animation where practical.
+The initial scope is the playable section from player control after Leo sits by the cut tree through the fishing sequence and his return inside the house. The dream and waking sequence are part of the opening presentation, but the user has not yet dictated the final implementation order.
 
-### 4.4 Future multiplayer readiness
+A proposed incremental order is:
 
-Do not build multiplayer in the initial single-player milestone. Avoid unnecessary networking complexity while keeping sensible separation between:
+1. **Foundation prototype:** Godot project, player movement, third-person camera, input, and interaction framework.
+2. **House prototype:** exterior and a small interior, doors, interactable props, inventory/pickups, and handgun acquisition.
+3. **Immediate surroundings:** forest clearing, cut tree, short paths, terrain, and readable navigation.
+4. **River and fishing hut:** short river section, riverbanks, hut, fishing rod pickup, and fishing interaction.
+5. **Observers:** two black-clothed figures placed so the player can notice them while fishing; no forced combat in this sequence.
+6. **Return and stop point:** path back to the house, enter it, and end the currently supplied story segment.
+7. **Opening cinematic:** implement the void, toy horse, alarm, wake-up, dressing, and transition to player control. The precise order of cinematic implementation may change to support production dependencies.
 
-- Gameplay rules and UI
-- Gameplay events and transport/network code
-- Save data and future synchronization
+This order is a **production proposal**, not a change to narrative chronology. Build each item as a small verifiable milestone. Do not create the full map or all final-quality assets at once.
 
-This is an architectural preparation goal, not a commitment to a multiplayer release.
+## 8. Gameplay and Interaction Requirements for the Opening
 
-## 5. Character Workshop: Blender Pipeline
+### 8.1 Player controller
 
-A second Codespace is planned for character and animation work, separate from the Godot game-development environment.
+The initial controller must support:
+- Third-person movement and camera control.
+- Walking and idle states as a minimum.
+- Interacting with nearby objects.
+- Navigating the house and outdoor area.
+- Mobile-friendly touch controls for Android.
 
-### 5.1 Reference character and shared rig
+Sprint, jump, dodge, and combat are part of the broader planned game direction but should only be added to this slice when needed and verified.
 
-Create one reference character first. Use it to validate a reusable character standard:
+### 8.2 Interactions and pickups
 
-- Consistent skeleton hierarchy
-- Stable bone naming
-- Rigging and weight-painting conventions
-- Compatible clothing setup
-- Optional auxiliary bones for hair or cloth elements
-- Reusable animation library
-- Validated GLB export into Godot
+Initial interactables:
+- Refrigerator / apples.
+- Bread.
+- Raw beef.
+- Handgun.
+- Fishing hut / fishing rod.
+- Fishing spot / fishing activity.
+- House entrance.
 
-The exact skeleton specification has not yet been defined.
+Use clear interaction feedback without cluttering the screen. Item inventory representation and exact UI are to be designed by ChatGPT and validated on Android.
 
-### 5.2 Clothing
+### 8.3 Fishing
 
-Two approaches were discussed:
+The fishing system for this opening can begin as a bounded interaction prototype rather than a complex simulation. It should communicate casting, waiting, a bite/catch, and completion clearly. The final mechanics and catch quantity are not yet specified by the user.
 
-1. **Rigged clothing:** clothing follows the character skeleton and auxiliary bones. Preferred for predictable runtime performance.
-2. **Cloth simulation:** use Blender simulation and bake results when appropriate. Avoid depending on expensive real-time cloth simulation on Android.
+### 8.4 Observers
 
-The final approach may differ by garment.
+- Exactly two black-clothed figures are specified for this scene.
+- Their presence is an unsettling visual clue.
+- Leo notices them but does not react strongly.
+- Their identity, motives, later plot significance, and future behaviour are not yet supplied; do not declare them canonically enemies or reveal their identities.
 
-### 5.3 Initial animation list
+## 9. Technical Direction and Asset Pipeline
 
-Proposed reusable animation set:
+### 9.1 Engine and language
 
-- Idle
-- Walk
-- Run
-- Sprint
-- Dodge
-- Light Attack
-- Heavy Attack
-- Block
-- Hit Reaction
-- Death
+- **Proposed engine:** Godot 4.x.
+- **Proposed scripting:** GDScript.
+- **Target:** Android, with the actual target device and performance budget to be confirmed.
+- Confirm the engine version, renderer, export templates, Android SDK/Java requirements, and build environment before committing to a technical baseline.
 
-Additional animation states and transitions will be documented when designed.
+### 9.2 Formats
 
-### 5.4 Asset handoff
+Proposed neutral interchange formats:
+- 3D models, rigged characters, and environment meshes: GLB/glTF where practical.
+- Textures: PNG or WebP; other formats only after checking Godot support and device cost.
+- Audio: WAV or OGG depending on source quality and runtime needs.
 
-Proposed pipeline:
+Do not assume Unity or Unreal assets are directly compatible with Godot. Check mesh formats, materials, shaders, skeletons, animation, dependencies, and license terms. Conversion may be required.
 
-1. Model and prepare the character in Blender.
-2. Create and validate the skeleton and rig.
-3. Bind clothing and check deformation.
-4. Create and validate animations.
-5. Export GLB.
-6. Validate the exported asset.
-7. Import into Godot and connect the animation system (initially considering AnimationTree).
-8. Test on Android.
+### 9.3 Blender / rigging
 
-## 6. Repository and Development Environments
+Proposed character workflow:
+1. User supplies a character model and its source files.
+2. Inspect topology, scale, orientation, mesh separation, and deformation needs.
+3. Design or adapt a skeleton suitable for the model.
+4. Bind the mesh and create/adjust weights.
+5. Add IK or auxiliary bones only where useful.
+6. Test representative poses and deformations.
+7. Create or adapt required animations.
+8. Export and validate GLB.
+9. Import into Godot and connect the animation system.
+10. Test on Android.
 
-**Repository name:** Nightmare-of-the-Stars  
-**Repository URL:** https://github.com/h94687820/Nightmare-of-the-Stars
+Automatic rigging is not guaranteed to produce production-quality results for all meshes. Report when manual weight correction or topology changes are needed.
 
-Two separate development branches and Codespaces are planned:
+### 9.4 Open-source environment assets
 
-| Branch | Codespace responsibility |
-|---|---|
-| `game-dev` | Godot game development, gameplay systems, UI, Android export |
-| `character-workshop` | Blender, skeletons, rigging, clothing, character animations, asset export |
+ChatGPT should source and evaluate assets as needed, prioritizing clearly licensed assets with usable source files. Candidate asset sources may include Godot Asset Library, openly licensed repositories, and other marketplaces only where the individual asset license permits the intended use. Verify license per asset; do not assume a whole marketplace is open source.
 
-The repository's default branch currently serves as the initial documentation location. The two working branches are planned and must be created/verified before development begins.
+### 9.5 Android rendering and performance
 
-### 6.1 Documentation rule
+- Renderer choice must be tested on the target device.
+- Prefer scalable environment detail and reusable modular assets.
+- Use baked lighting or lower-cost lighting where appropriate.
+- Avoid expensive real-time simulation unless device tests justify it.
+- Use level-of-detail, occlusion, sensible texture sizes, and bounded visible geometry as the world expands.
+- Establish measurable performance budgets after the target device is confirmed.
 
-Update this document whenever a new game detail, feature, asset convention, or technical/design decision is added or changed. Record meaningful changes in the changelog below. Clearly label ideas as **Proposed** until explicitly approved; do not silently turn suggestions into decisions.
+## 10. Audio Direction
 
-### 6.2 Git save rule
+ChatGPT is responsible for audio planning and integration:
+- Dream ambience and sparse sound design.
+- Footsteps and clothing movement.
+- Alarm sound.
+- House ambience and interaction sounds.
+- Forest ambience, river sound, birds/wildlife where suitable.
+- Fishing interaction sounds.
+- Subtle audio cue for the two observers, if it improves the scene without revealing too much.
 
-After each completed change:
+These are proposed audio needs derived from the supplied sequence, not a final soundtrack specification. Use original or appropriately licensed material.
 
-1. Inspect the change.
-2. Run the relevant validation where practical.
-3. Commit with a descriptive message.
-4. Push to the correct branch.
-5. Verify that the commit is present on GitHub.
+## 11. QA, Testing, and Release Workflow
 
-A change is not considered safely backed up merely because it exists in a Codespace.
+### 11.1 QA responsibility
 
-## 7. Development Roadmap
+Claude is the assigned independent reviewer. For each meaningful milestone, prepare a concise test brief containing:
+- Intended behaviour.
+- Files or systems changed.
+- Acceptance criteria.
+- Known limitations.
+- Exact steps to reproduce.
+- Results and logs available for review.
 
-Proposed sequence:
+### 11.2 Evidence-based acceptance
 
-| Phase | Scope |
-|---|---|
-| A | Repository, engine, and Android development environment setup |
-| B | Player controller, camera, and movement |
-| C | Combat, stamina, and dodge |
-| D | First enemy and AI |
-| E | Weapons, inventory, and upgrades |
-| F | Quests and save system |
-| G | First complete story area |
-| H | Android performance optimization and APK testing |
+A milestone is accepted only after relevant checks:
+- Static/code review.
+- Project import or headless checks where available.
+- Scene/runtime checks where available.
+- Android export/build checks when relevant.
+- Real-device validation for device-specific controls, performance, and usability.
 
-The Blender reference-character pipeline can progress alongside the game code once the repository and asset conventions are ready.
+A successful build alone does not prove the gameplay works. Clearly label each acceptance criterion as passed, failed, blocked, or not tested.
 
-## 8. Development Constraints and Environment
+### 11.3 AI Studio escalation
 
-The planned Codespaces resources mentioned for this project are:
+Escalate to AI Studio when the work demonstrably requires a real development environment or capabilities not available in the current environment. Provide a bounded task, required inputs, expected outputs, validation criteria, and a return package. Verify the result before merging it into the main project.
 
-- RAM: 16 GB
-- Storage: 32 GB
-- Available Codespaces usage was reported as approximately 30 hours at the time of planning; this is a user-reported remaining allowance, not a confirmed monthly quota.
+### 11.4 GitHub preservation
 
-A previous rough storage allocation was discussed for planning only:
+GitHub is the durable project source of truth. For completed changes:
+1. Inspect the diff and affected files.
+2. Run relevant tests.
+3. Record results and limitations.
+4. Commit to the correct branch.
+5. Push and verify the commit exists remotely.
+6. Record the milestone and next checkpoint.
 
-| Use | Estimated allocation |
-|---|---:|
-| Godot and Android tools | 7 GB |
-| Project and assets | 10 GB |
-| Builds and testing | 8 GB |
-| Reserve | 7 GB |
+Never claim a change was committed, pushed, built, or tested unless the corresponding action succeeded and was verified.
 
-These are estimates, not measured requirements. Monitor actual disk and compute usage. Prefer prebuilt Godot releases over building the engine from source, avoid committing temporary build output, and stop idle Codespaces. Confirm whether Blender's graphical interface can be used effectively from the available Codespaces/client setup before depending on it.
+## 12. Repository and Branch Strategy
 
-## 9. Open Decisions
+- **Repository:** h94687820/Nightmare-of-the-Stars
+- **Current documentation branch observed during this update:** main.
+- Previously proposed branches:
+  - **game-dev** — Godot game development and Android export.
+  - **character-workshop** — Blender character rigging, clothing, and animation.
 
-The following remain unresolved:
+Branch creation and Codespaces setup are not confirmed by this document update. Verify actual branch state before relying on it. Keep this document as the canonical design reference and update it after each game-related message, preserving history through the changelog.
 
-- Final story, lore, protagonist, factions, and ending
-- Final game logo and visual identity
-- Weapon classes and detailed combat balance
-- Exact skeleton hierarchy and bone naming convention
-- Reference character and clothing design
-- Exact Godot version and renderer
-- Practical Blender GUI workflow in the second Codespace
-- Final mobile control layout
-- Target Android devices and performance budget
-- Repository branch creation and initial Codespace setup
+## 13. Development Environment Strategy and Constraints
 
-## 10. Changelog
+The user previously considered replacing manual Codespaces operation with a temporary or cloud-based development environment. No final environment choice has yet been approved.
 
-### 2026-12-25 — Initial project design record
+Potential approaches:
+- ChatGPT's available temporary execution environment for bounded file processing and scripts, subject to actual measured resources and session persistence.
+- GitHub Actions for repeatable automated checks and builds.
+- A separately provisioned persistent cloud development server for long-running work, if required and affordable.
+- AI Studio for critical tasks needing a genuine development environment.
 
-- Recorded the game title: Nightmare of the Stars.
-- Recorded Android, 3D RPG, Sci-Fi, linear-world, third-person, Soulslike, and single-player direction.
-- Recorded future multiplayer extensibility as an architectural consideration only.
-- Documented proposed player, combat, stamina, camera, enemy AI, RPG, quest, and save systems.
-- Recorded Godot 4.x and GDScript as the proposed technical direction.
-- Recorded Blender as the planned character, skeleton, rigging, clothing, and animation workshop.
-- Proposed GLB/glTF as the primary asset interchange format.
-- Recorded the two planned branches: `game-dev` and `character-workshop`.
-- Established the rule to update this document as design and implementation details evolve.
-- Established the inspect, commit, push, and verify workflow for completed changes.
+Do not assume the current ChatGPT execution environment has a GPU, durable storage, or enough resources for a full 3D production build. Measure CPU, RAM, disk, GPU availability, and tool availability before making environment claims. Keep persistent work in GitHub and/or a separately verified storage service.
+
+## 14. Open Questions and Unconfirmed Details
+
+These items are intentionally left open rather than invented as story facts:
+- Whether Leo becomes the final protagonist name.
+- The wider plot, lore, factions, and meaning of the brown toy horse.
+- The identity and motives of the two black-clothed observers.
+- The exact map dimensions, scale, elevation, and traversable boundaries.
+- The exact architectural language and technology level of the ancient-era/modern-development setting.
+- Final house layout, room count, furniture, and prop design (delegated to ChatGPT to propose).
+- Final village layout, mountain/river/bridge/road/farm designs (delegated to ChatGPT to propose).
+- The final character rig and bone naming standard.
+- The exact fishing mechanics and catch quantity.
+- Final weapon behaviour and combat implementation.
+- The target Android device/performance budget.
+- Exact Godot version, renderer, and development environment.
+- Final branch/Codespaces setup.
+
+## 15. Change Log
+
+### 2026-12-29 — Opening story, studio responsibilities, and incremental production rules
+
+- Recorded the user's preliminary visual reference and working protagonist name Leo.
+- Recorded the ancient-era setting with a modern-development character.
+- Recorded the relative map placement: village north-east near the centre; isolated forest home south-east near the centre; short river between them; fishing hut near the home and river.
+- Recorded the void dream, brown toy horse, disintegration into vapour, alarm, waking, dressing, and line beside the cut tree.
+- Recorded the first playable exploration objective and available food/handgun pickups.
+- Recorded the fishing hut, fishing rod, fishing activity, two black-clothed observers, Leo's indifference, and return to the house as the current stopping point.
+- Recorded the user's explicit delegation of environment and world invention to ChatGPT rather than requiring the user to specify house, furniture, terrain, and similar details.
+- Recorded the virtual-studio role assignment: user as CEO and character team; ChatGPT as Game Director, Creative Director, Executive Producer, animation, environment, programming, and audio teams; Claude as QA/testing; AI Studio for critical tasks requiring a real development environment.
+- Established that role names must translate into actual responsibilities, deliverables, and evidence-based execution—not merely labels.
+- Established incremental construction as a core rule: build small, testable pieces rather than the entire game at once.
+- Recorded the requirement to update this living document after each new game-related message.
+- Preserved all earlier broad project direction and marked unconfirmed details as open rather than silently replacing them.
